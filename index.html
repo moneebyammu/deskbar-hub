@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Desk Bar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+body{background:#000;font-family:-apple-system,"Google Sans",Roboto,sans-serif;color:#F4F4F8}
+#hub{width:1024px;height:600px;position:relative;overflow:hidden;background:#0E0E14}
+.screen{position:absolute;inset:0;padding:28px 32px 100px;display:none;flex-direction:column;gap:16px}
+.screen.show{display:flex}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.clock{font-size:84px;font-weight:300;line-height:.95;letter-spacing:-2px}
+.date{font-size:20px;color:#9C9CAE;margin-top:8px}
+h1{font-size:32px;font-weight:500}
+.chips{display:flex;gap:10px}
+.chip{display:flex;align-items:center;gap:8px;font-size:17px;background:#1A1A23;border-radius:99px;padding:10px 16px;color:#C9C9D6}
+.dot{width:9px;height:9px;border-radius:50%;background:#46D39A}.dot.off{background:#5B5B6B}
+.row{display:flex;gap:16px;flex:1;min-height:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.tile{flex:1;border-radius:24px;background:#1A1A23;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:20px 22px;text-align:left;transition:transform .1s}
+.tile:active{transform:scale(.97)}
+.tile i{font-size:36px;color:#A99CFF}
+.name{font-size:24px;font-weight:500;display:block}
+.sub{font-size:16px;color:#9C9CAE;display:block;margin-top:3px}
+.tile.on{background:#6755EE}.tile.on i,.tile.on .sub{color:#fff}.tile.on .sub{opacity:.8}
+.small{flex-direction:row;justify-content:center;align-items:center;gap:12px;padding:0}
+.small i{font-size:28px}
+nav{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:2}
+nav button{background:none;border-radius:99px;padding:14px 34px;font-size:18px;color:#8E8EA0;display:flex;gap:10px;align-items:center}
+nav button.sel{background:#262632;color:#fff}
+.seg{display:flex;background:#0E0E14;border-radius:14px;padding:4px;width:100%}
+.seg button{flex:1;background:none;border-radius:11px;padding:12px 0;font-size:16px;color:#9C9CAE}
+.seg button.sel{background:#6755EE;color:#fff}
+.bar{height:8px;border-radius:4px;background:#2C2C39;width:100%}.bar b{display:block;height:8px;border-radius:4px;background:#46D39A}
+.light{background:#1A1A23;border-radius:24px;padding:18px 22px;display:flex;align-items:center;gap:22px;height:150px}
+.sw{width:52px;height:52px;border-radius:50%}.sw.sel{outline:3px solid #fff;outline-offset:4px}
+.power{width:96px;height:96px;border-radius:50%;background:#6755EE;font-size:40px}.power.off{background:#2C2C39;color:#8E8EA0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;border-radius:14px;background:linear-gradient(90deg,#A99CFF var(--v),#2C2C39 var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:44px;border-radius:4px;background:#fff}
+.round{align-items:center;justify-content:center;gap:10px}.round .name{font-size:19px}
+#call{background:#8E1F24;align-items:center;justify-content:center;gap:14px;z-index:3;padding:32px;text-align:center}
+#call i{font-size:88px}#call .big{font-size:88px;font-weight:500;line-height:1}#call p{font-size:26px;color:#FFD9DA}
+#call button{margin-top:22px;background:rgba(255,255,255,.16);border-radius:99px;padding:16px 34px;font-size:19px}
+.ctl{width:84px;height:84px;border-radius:50%;background:#262632}.ctl i{color:#fff!important;font-size:34px}.ctl.main{background:#6755EE}
+.row.pad{flex:0 0 82px}.row.pad .tile{flex-direction:row;justify-content:center;align-items:center;padding:0}
+#ask{position:absolute;inset:0;background:rgba(5,5,9,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:4;font-size:32px}
+#ask div{display:flex;gap:16px}#ask button{border-radius:99px;padding:20px 48px;font-size:22px;background:#262632}#ask #yes{background:#6755EE}
+#wait{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:5;background:#0E0E14;font-size:26px;color:#9C9CAE;text-align:center;padding:40px}
+[hidden]{display:none!important}
+</style>
+<div id="hub">
+<section class="screen show" id="home">
+  <div class="top"><div><div class="clock" id="clock"></div><div class="date" id="date"></div></div>
+    <div class="chips"><span class="chip" id="focusChip" hidden></span><span class="chip"><span class="dot" id="miniDot"></span><span id="miniText">Mac mini</span></span><span class="chip"><span class="dot off" id="bookDot"></span><span id="bookText">MacBook</span></span></div></div>
+  <div class="row" id="scenes"></div>
+  <div class="row" style="flex:0 0 96px">
+    <button class="tile small focus" style="flex:1.3" data-do="focus" data-n="25"><i class="ti ti-clock"></i><span class="name">Focus 25</span></button>
+    <button class="tile small focus" style="flex:1.3" data-do="focus" data-n="50"><i class="ti ti-clock"></i><span class="name">Focus 50</span></button>
+    <button class="tile small on" id="stop" style="flex:2.6" data-do="focusStop" hidden><i class="ti ti-player-stop"></i><span class="name">Stop focus</span></button>
+    <button class="tile small" data-ask="Lock both Macs?" data-do="lock"><i class="ti ti-lock"></i><span class="name">Lock</span></button>
+    <button class="tile small" data-ask="Put both Macs to sleep? This screen stops until you wake the Mac mini." data-do="sleep"><i class="ti ti-zzz"></i><span class="name">Sleep</span></button>
+  </div>
+</section>
+<section class="screen" id="desk">
+  <div class="row">
+    <div class="tile"><i class="ti ti-device-desktop"></i><span class="name">Monitor</span><div class="seg" id="monitor"><button data-do="monitor" data-n="1">Mac mini</button><button data-do="monitor" data-n="2">MacBook</button></div></div>
+    <div class="tile"><i class="ti ti-keyboard"></i><span style="width:100%"><span class="name">Keyboard</span><span class="sub" id="kbText"></span></span><div class="bar"><b id="kbBar"></b></div><div class="seg" id="keyboard"><button data-do="keyboard" data-n="1">Mac mini</button><button data-do="keyboard" data-n="2">MacBook</button></div></div>
+    <div class="tile"><i class="ti ti-mouse"></i><span style="width:100%"><span class="name">Mouse</span><span class="sub" id="mouseText"></span></span><div class="bar"><b id="mouseBar"></b></div></div>
+  </div>
+  <div class="light">
+    <button class="power" id="power" aria-label="Light on or off"><i class="ti ti-bulb"></i></button>
+    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;padding:0 6px" id="swatches"></div>
+      <input type="range" id="level" min="1" max="100" value="70" style="--v:70%" aria-label="Brightness">
+    </div>
+  </div>
+</section>
+<section class="screen" id="music">
+  <div class="top"><h1>Music</h1><div class="seg" id="musicMac" style="width:320px;background:#1A1A23"><button data-do="musicMac" data-n="1">Mac mini</button><button data-do="musicMac" data-n="2">MacBook</button></div></div>
+  <div class="row">
+    <div class="tile" style="flex:0 0 260px;align-items:center;justify-content:center;background:#2A2547"><i class="ti ti-music" style="font-size:96px"></i></div>
+    <div class="tile" style="justify-content:center;gap:26px">
+      <span><span class="name" style="font-size:30px" id="song">Nothing playing</span><span class="sub" id="artist" style="font-size:19px"></span></span>
+      <div style="display:flex;gap:18px;width:100%;justify-content:center"><button class="ctl" aria-label="Previous" data-do="music" data-n="previous"><i class="ti ti-player-skip-back"></i></button><button class="ctl main" aria-label="Play or pause" data-do="music" data-n="toggle"><i class="ti ti-player-pause" id="playIcon"></i></button><button class="ctl" aria-label="Next" data-do="music" data-n="next"><i class="ti ti-player-skip-forward"></i></button></div>
+    </div>
+  </div>
+  <div class="light" style="height:108px"><i class="ti ti-volume" style="font-size:34px;color:#A99CFF"></i><input type="range" id="vol" min="0" max="100" value="45" style="--v:45%" aria-label="Mac volume"><span class="name" id="pct" style="width:70px;text-align:right">45%</span></div>
+</section>
+<section class="screen" id="tv">
+  <div class="top"><h1 id="tvName">TV</h1><span class="chip" id="tvState"></span></div>
+  <div class="row"><button class="tile round" data-do="tv" data-n="power" aria-label="Power"><i class="ti ti-power"></i><span class="name">Power</span></button><button class="tile round" data-do="tv" data-n="down" aria-label="Volume down"><i class="ti ti-volume-2"></i><span class="name">Volume down</span></button><button class="tile round" data-do="tv" data-n="up" aria-label="Volume up"><i class="ti ti-volume"></i><span class="name">Volume up</span></button><button class="tile round" data-do="tv" data-n="mute" aria-label="Mute"><i class="ti ti-volume-off"></i><span class="name">Mute</span></button></div>
+  <div class="row"><button class="tile round" data-do="tv" data-n="back" aria-label="Back"><i class="ti ti-arrow-back-up"></i><span class="name">Back</span></button><button class="tile round" data-do="tv" data-n="home" aria-label="TV home"><i class="ti ti-home"></i><span class="name">TV home</span></button><button class="tile round" data-do="tv" data-n="play" aria-label="Play / pause"><i class="ti ti-player-play"></i><span class="name">Play / pause</span></button><button class="tile round" data-do="tv" data-n="source" aria-label="Source"><i class="ti ti-arrows-exchange"></i><span class="name">Source</span></button></div>
+  <div class="row pad"><button class="tile" data-do="tv" data-n="left" aria-label="left"><i class="ti ti-chevron-left"></i></button><button class="tile" data-do="tv" data-n="uparrow" aria-label="uparrow"><i class="ti ti-chevron-up"></i></button><button class="tile" data-do="tv" data-n="ok" aria-label="ok"><i class="ti ti-point"></i></button><button class="tile" data-do="tv" data-n="downarrow" aria-label="downarrow"><i class="ti ti-chevron-down"></i></button><button class="tile" data-do="tv" data-n="right" aria-label="right"><i class="ti ti-chevron-right"></i></button></div>
+</section>
+<section class="screen" id="call"><i class="ti ti-video"></i><div class="big">In a call</div><p id="callFor">Please don't disturb</p><button id="hide">Show controls</button></section>
+<nav><button class="sel" data-s="home"><i class="ti ti-layout-grid"></i>Home</button><button data-s="desk"><i class="ti ti-adjustments"></i>Desk</button><button data-s="music"><i class="ti ti-music"></i>Music</button><button data-s="tv"><i class="ti ti-device-tv"></i>TV</button></nav>
+<div id="ask"><span id="question"></span><div><button id="no">Cancel</button><button id="yes">Yes</button></div></div>
+<div id="wait">Waiting for your Mac mini…<br>If it is asleep, wake it from your iPhone.</div>
+</div>
+<script>
+'use strict';
+const NS='urn:x-cast:local.deskbar',$=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const COLORS=[['White',0,0,'#fff'],['Warm',.085,.52,'#FFC27A'],['Amber',.09,1,'#FF8A00'],['Red',0,1,'#FF3B45'],['Green',.4,1,'#35D07F'],['Blue',.6,1,'#2F8CFF'],['Purple',.73,.75,'#9B6BFF']];
+const ICONS={0:'briefcase',1:'moon-stars',2:'home'};
+let st={},ctx=null,sender=null,heard=0,callSince=0,hidden=false,held=0,pending=null;
+function send(m){if(ctx&&sender)ctx.sendCustomMessage(NS,sender,m);else console.log('would send',JSON.stringify(m))}
+function go(id){all('.screen').forEach(e=>e.classList.toggle('show',e.id===id));all('nav button').forEach(b=>b.classList.toggle('sel',b.dataset.s===id));$('nav').style.display=id==='call'?'none':'flex'}
+function seg(id,n){all('#'+id+' button').forEach(b=>b.classList.toggle('sel',+b.dataset.n===n))}
+function level(el,v){el.value=v;el.style.setProperty('--v',v+'%')}
+function battery(name,p){const t=$('#'+name+'Text'),b=$('#'+name+'Bar');t.textContent=p==null?'No reading':'Battery '+p+'%'+(p<=20?', charge soon':'');b.style.width=(p||0)+'%';b.style.background=p<=20?'#F2A33A':'#46D39A'}
+function mac(which,awake){const n=which==='mini'?'Mac mini':'MacBook';$('#'+which+'Dot').classList.toggle('off',!awake);$('#'+which+'Text').textContent=awake?n:n+' asleep'}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function scenes(list,on){const box=$('#scenes'),key=JSON.stringify([list,on]);if(box.dataset.key===key)return;box.dataset.key=key;box.textContent='';
+  list.forEach(s=>{const b=el('button','tile'+(s.id===on?' on':''));b.dataset.do='scene';b.dataset.n=s.id;const t=el('span');t.append(el('span','name',s.name),el('span','sub',s.note));b.append(el('i','ti ti-'+(ICONS[s.id]||'star')),t);box.append(b)})}
+function show(s){
+  st=s;const quiet=Date.now()-held>1500;
+  mac('mini',true);mac('book',s.book);scenes(s.scenes||[],s.scene);
+  seg('monitor',s.monitor);seg('keyboard',s.keyboard);battery('kb',s.kb);battery('mouse',s.mouse);
+  const l=s.light||{};$('#power').classList.toggle('off',!l.on);
+  if(quiet){level($('#level'),l.level||1);all('.sw').forEach((b,i)=>b.classList.toggle('sel',Math.abs(COLORS[i][1]-l.hue)<.02&&Math.abs(COLORS[i][2]-l.sat)<.05))}
+  $('#focusChip').hidden=!s.focus;$('#focusChip').textContent=s.focus||'';$('#stop').hidden=!s.focus;all('.focus').forEach(b=>b.hidden=!!s.focus);
+  const m=s.music||{};seg('musicMac',m.mac);$('#song').textContent=m.title||'Nothing playing';$('#artist').textContent=m.title?[m.artist,m.app].filter(Boolean).join(' · '):'Play and pause still work';
+  $('#playIcon').className='ti ti-player-'+(m.playing?'pause':'play');
+  const v=m.volume;$('#vol').disabled=v==null;if(quiet)level($('#vol'),v==null?0:v);$('#pct').textContent=v==null?'Fixed':$('#vol').value+'%';
+  const t=s.tv||{};$('#tvName').textContent=t.name||'TV';$('#tvState').textContent=t.paired?(t.linked?'Connected':'Paired'):'Pair it in Desk Bar settings';
+  if(s.call&&!callSince){callSince=Date.now()-(s.callFor||0)*1000;hidden=false;go('call')}
+  if(!s.call&&callSince){callSince=0;if($('#call').classList.contains('show'))go('home')}
+  tick();
+}
+function tick(){const d=new Date();$('#clock').textContent=d.getHours()%12||12;$('#clock').textContent+=':'+String(d.getMinutes()).padStart(2,'0');
+  $('#date').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  if(callSince){const min=Math.floor((Date.now()-callSince)/60000);$('#callFor').textContent="Please don't disturb"+(min?' · '+min+' min':'')}
+  if(ctx)$('#wait').style.display=Date.now()-heard>25000?'flex':'none'}
+COLORS.forEach(c=>{const b=el('button','sw');b.style.background=c[3];b.setAttribute('aria-label',c[0]);b.onclick=()=>{held=0;send({do:'color',hue:c[1],sat:c[2]})};$('#swatches').append(b)});
+all('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+$('#hub').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;const m={do:b.dataset.do};if(b.dataset.n!=null)m.n=isNaN(b.dataset.n)?b.dataset.n:+b.dataset.n;
+  if(b.dataset.ask){pending=m;$('#question').textContent=b.dataset.ask;$('#ask').style.display='flex'}else send(m)});
+$('#yes').onclick=()=>{if(pending)send(pending);pending=null;$('#ask').style.display='none'};$('#no').onclick=()=>{pending=null;$('#ask').style.display='none'};
+$('#power').onclick=()=>send({do:'light',n:(st.light&&st.light.on)?0:1});
+$('#hide').onclick=()=>go('home');
+for(const [id,cmd] of [['level','level'],['vol','volume']]){const e=$('#'+id);e.oninput=()=>{held=Date.now();level(e,+e.value);if(cmd==='volume')$('#pct').textContent=e.value+'%'};e.onchange=()=>{held=Date.now();send({do:cmd,n:+e.value})}}
+tick();setInterval(tick,1000);
+if(window.cast&&cast.framework&&/CrKey/.test(navigator.userAgent)){
+  ctx=cast.framework.CastReceiverContext.getInstance();
+  ctx.addCustomMessageListener(NS,e=>{sender=e.senderId;heard=Date.now();if(e.data&&e.data.type==='state')show(e.data)});
+  const ui=new cast.framework.ui.UiConfig();ui.touchScreenOptimizedApp=true;
+  ctx.start({uiConfig:ui,disableIdleTimeout:true,customNamespaces:{[NS]:cast.framework.system.MessageType.JSON}});
+  tick();
+}
+</script>
