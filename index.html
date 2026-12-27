@@ -73,6 +73,10 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 #home{padding:20px 28px 88px;gap:12px}
 #home .top{height:104px;flex:none}
 #home .round{width:60px;font-size:12px}#home .round i{width:54px;height:54px;font-size:24px}
+#hub .date{white-space:nowrap}#hub .top{gap:6px}#hub .top .r{gap:4px}#hub .round{width:52px;font-size:11px}#hub .round i{width:48px;height:48px;font-size:22px}#hub #weather{padding:8px 0;gap:9px}#hub #weather>i{font-size:42px}#hub #weather b{font-size:36px}
+#air{display:flex;align-items:center;margin-top:8px}#air[hidden],#purifier[hidden]{display:none}#air .m{display:flex;align-items:center;gap:6px;padding:0 8px;border-left:1px solid rgba(255,255,255,.16)}.day #air .m{border-color:rgba(45,35,90,.14)}
+#air i{font-size:28px}#air b{display:block;font-size:22px;line-height:1.15;font-weight:600}#air span{display:block;font-size:12px;opacity:.75;white-space:nowrap}
+#air .g{color:#35D07F}#air .a{color:#F5A524}#air .r{color:#FF6B62}#air .b{color:#5AA9FF}.day #air .g{color:#178A52}.day #air .a{color:#A86400}.day #air .r{color:#C62F22}.day #air .b{color:#1F6FD0}
 #weather{display:flex;align-items:center;gap:14px;border-radius:22px;padding:12px 18px}
 #weather>i{font-size:40px;color:#FFC95C}#weather b{display:block;font-size:34px;font-weight:600;line-height:1}
 #weather span{display:block;font-size:13px;color:#CFCBDB;margin-top:4px;white-space:nowrap}#weather .hl{border-left:1px solid rgba(255,255,255,.16);padding-left:14px;line-height:1.7;margin:0}
@@ -225,7 +229,8 @@ touch-controls{display:none!important}
 <section class="screen show" id="home">
   <div class="top"><div><div class="clock" id="clock"></div><div class="date" id="date"></div></div>
     <div class="glass" id="weather" hidden><i class="ti ti-sun" id="skyIcon"></i><div><b id="temp"></b><span id="sky"></span></div><span class="hl" id="hl"></span></div>
-    <div class="r" style="align-items:flex-start;gap:6px"><button class="round" data-do="focus" data-n="25" data-focus><i class="ti ti-clock"></i>Focus 25</button><button class="round" data-do="focus" data-n="50" data-focus><i class="ti ti-clock-hour-9"></i>Focus 50</button><button class="round on" data-do="focusStop" id=stop hidden><i class="ti ti-player-stop"></i>Stop</button><button class="round" data-ask="Put both Macs to sleep? This screen stops until you wake the Mac mini." data-do="sleep"><i class="ti ti-zzz"></i>Sleep</button><button class="round" id="theme"><i class="ti ti-sun-moon" id="themeIcon"></i><span id="themeText">Auto</span></button><button class="round" data-s="alerts"><i class="ti ti-bell"></i>Alerts<span class="badge" id="badge" hidden></span></button></div></div>
+    <div id="air" hidden></div>
+    <div class="r" style="align-items:flex-start;gap:6px"><button class="round" id="purifier" hidden><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11.5c0-1.4 2.9-2.5 6.5-2.5s6.5 1.1 6.5 2.5V20a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><ellipse cx="12" cy="11.5" rx="3.6" ry="1"/><path d="M9 16h.01M12 16h.01M15 16h.01M9 19h.01M12 19h.01M15 19h.01"/><path d="M8.5 6.5c-1-1.3 1-2.2 0-4M12 6c-1-1.3 1-2.2 0-4M15.5 6.5c-1-1.3 1-2.2 0-4"/></svg></i>Purifier</button><button class="round" data-do="focus" data-n="25" data-focus><i class="ti ti-clock"></i>Focus 25</button><button class="round on" data-do="focusStop" id=stop hidden><i class="ti ti-player-stop"></i>Stop</button><button class="round" data-ask="Put both Macs to sleep? This screen stops until you wake the Mac mini." data-do="sleep"><i class="ti ti-zzz"></i>Sleep</button><button class="round" id="theme"><i class="ti ti-sun-moon" id="themeIcon"></i><span id="themeText">Auto</span></button><button class="round" data-s="alerts"><i class="ti ti-bell"></i>Alerts<span class="badge" id="badge" hidden></span></button></div></div>
   <div class="home">
     <div class="left">
       <div class="mac" role="button" id="mac1" data-do="monitor" data-n="1"><svg width="150" height="83" viewBox="0 0 40 22" class="art"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><svg width="44" height="25" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="words"><span class="n">Mac mini</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock1" data-do="lockMac" data-n="1" data-ask="Lock the Mac mini?"><i class="ti ti-lock"></i>Lock</button></div><div class="mac" role="button" id="mac2" data-do="monitor" data-n="2"><svg width="128" height="80" viewBox="0 0 40 25" class="art"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><svg width="42" height="26" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><span class="words"><span class="n">MacBook</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock2" data-do="lockMac" data-n="2" data-ask="Lock the MacBook?"><i class="ti ti-lock"></i>Lock</button></div>
@@ -355,6 +360,12 @@ function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let
 function macs(list){(list||[]).forEach((m,i)=>{const b=$('#mac'+(i+1));b.classList.toggle('on',!!m.on);b.querySelector('.st').textContent=m.state;b.querySelector('.ln').textContent=(m.lines||[]).map(t=>t.replace(' from the wall','')).join(' · ')})}
 function sky(w,day){$('#weather').hidden=!w;if(!w)return;const c=w.code,n=c===0?(day?'sun':'moon'):c<=3?'cloud':c<=48?'mist':c>=95?'cloud-storm':c>=71&&c<=77||c===85||c===86?'cloud-snow':'cloud-rain';
   $('#skyIcon').className='ti ti-'+n;$('#temp').textContent=w.temp+'°';$('#sky').textContent=w.city+' · '+w.high+'° / '+w.low+'°';$('#hl').textContent='';$('#hl').append('High '+w.high+'°',el('br'),'Low '+w.low+'°')}
+function airShow(a){const box=$('#air'),b=$('#purifier');b.hidden=!a||a.on==null;b.classList.toggle('on',!!(a&&a.on));
+  const rows=[];if(a&&a.aqi!=null)rows.push(['wind',a.aqi<=50?'g':a.aqi<=100?'a':'r',a.aqi,'AQI · '+a.word]);
+  if(a&&a.temp!=null)rows.push(['temperature',a.temp<20?'b':a.temp<=26?'g':'a',a.temp+'°','Room']);
+  if(a&&a.humidity!=null)rows.push(['droplet',a.humidity<30?'a':a.humidity<=60?'g':'b',a.humidity+'%','Humidity']);
+  box.hidden=!rows.length;const key=JSON.stringify(rows);if(box.dataset.key===key)return;box.dataset.key=key;box.textContent='';
+  rows.forEach(x=>{const m=el('div','m'),t=el('div'),i=icon(x[0]);i.classList.add(x[1]);t.append(el('b',null,x[2]),el('span',null,x[3]));m.append(i,t);box.append(m)})}
 function reminders(r){const items=r.items||[],box=$('#list');
   const chips=$('#chips'),ck=JSON.stringify([r.on&&r.allowed,r.list,r.all,r.lists]);if(chips.dataset.key!==ck){chips.dataset.key=ck;chips.textContent='';
     if(r.on&&r.allowed)[{name:'',label:'All',count:r.all},...(r.lists||[])].forEach(x=>{const b=el('button',x.name===r.list?'sel':'',x.label||x.name);b.dataset.do='remindList';b.dataset.id=x.name;b.append(el('span',null,x.count));chips.append(b)})}
@@ -369,7 +380,7 @@ function tint(l){let c='120,120,150';if(l.on){if(l.sat<.05)c='210,215,235';else{
 function show(s){
   st=s;const quiet=Date.now()-held>1500;
   if(s.screenSeq&&s.screenSeq!==seq){seq=s.screenSeq;if(!s.call)go(s.screen)}
-  scenes(s.scenes||[],s.scene);book=s.book;macs(s.macs);sky(s.weather,s.day);
+  scenes(s.scenes||[],s.scene);book=s.book;macs(s.macs);sky(s.weather,s.day);airShow(s.air);
   $('#hub').classList.toggle('day',!!s.day);theme=s.theme||'auto';$('#themeText').textContent=theme[0].toUpperCase()+theme.slice(1);$('#themeIcon').className='ti ti-'+({light:'sun',dark:'moon'}[theme]||'sun-moon');
   seg('monitor',s.monitor);seg('keyboard',s.keyboard);
   screens(s.screens,quiet);batt('keyboard',s.kb,s.kbCharging);batt('mouse',s.mouse,s.mouseCharging);$('#mouseName').textContent=s.mouseName||'Mouse';$('#mouse').hidden=!s.mouseMoves;seg('mouse',s.mousePlace);
@@ -401,6 +412,7 @@ $('#hub').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(
 $('#yes').onclick=()=>{if(pending)send(pending);pending=null;$('#ask').style.display='none'};$('#no').onclick=()=>{pending=null;$('#ask').style.display='none'};
 $('#theme').onclick=()=>send({do:'theme',n:{auto:'light',light:'dark',dark:'auto'}[theme]});
 $('#power').onclick=()=>send({do:'light',n:(st.light&&st.light.on)?0:1});
+$('#purifier').onclick=()=>send({do:'purifier',n:st.air&&st.air.on?0:1});
 $('#kbLight').onclick=()=>send({do:'kbLight',n:st.kbLight?0:1});
 $('#toast').onclick=()=>{$('#toast').style.display='none';go('alerts')};
 $('#hide').onclick=()=>go('home');
