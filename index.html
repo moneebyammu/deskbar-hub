@@ -68,6 +68,7 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 #call button{margin-top:22px;background:rgba(255,255,255,.16);border-radius:99px;padding:16px 34px;font-size:19px}
 #ask{position:absolute;inset:0;background:rgba(5,5,9,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;z-index:4;font-size:30px;text-align:center;padding:40px}
 #ask div{display:flex;gap:16px}#ask button{border-radius:99px;padding:20px 48px;font-size:22px;background:rgba(255,255,255,.12)}#ask #yes{background:#6654ED}
+#night{position:absolute;inset:0;background:#000;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3A3842}#night[hidden]{display:none}#night b{font-size:96px;font-weight:300;line-height:1.3}#night span{font-size:16px}
 #wait{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:5;background:#0D0B12;font-size:26px;color:#B9B6C8;text-align:center;padding:40px;line-height:1.6}
 .clock{font-size:72px}.date{font-size:15px;margin-top:6px}
 #home{padding:20px 28px 88px;gap:12px}
@@ -230,7 +231,7 @@ touch-controls{display:none!important}
   <div class="top"><div><div class="clock" id="clock"></div><div class="date" id="date"></div></div>
     <div class="glass" id="weather" hidden><i class="ti ti-sun" id="skyIcon"></i><div><b id="temp"></b><span id="sky"></span></div><span class="hl" id="hl"></span></div>
     <div id="air" hidden></div>
-    <div class="r" style="align-items:flex-start;gap:6px"><button class="round" id="purifier" hidden><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11.5c0-1.4 2.9-2.5 6.5-2.5s6.5 1.1 6.5 2.5V20a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><ellipse cx="12" cy="11.5" rx="3.6" ry="1"/><path d="M9 16h.01M12 16h.01M15 16h.01M9 19h.01M12 19h.01M15 19h.01"/><path d="M8.5 6.5c-1-1.3 1-2.2 0-4M12 6c-1-1.3 1-2.2 0-4M15.5 6.5c-1-1.3 1-2.2 0-4"/></svg></i>Purifier</button><button class="round" data-do="focus" data-n="25" data-focus><i class="ti ti-clock"></i>Focus 25</button><button class="round on" data-do="focusStop" id=stop hidden><i class="ti ti-player-stop"></i>Stop</button><button class="round" data-ask="Put both Macs to sleep? This screen stops until you wake the Mac mini." data-do="sleep"><i class="ti ti-zzz"></i>Sleep</button><button class="round" id="theme"><i class="ti ti-sun-moon" id="themeIcon"></i><span id="themeText">Auto</span></button><button class="round" data-s="alerts"><i class="ti ti-bell"></i>Alerts<span class="badge" id="badge" hidden></span></button></div></div>
+    <div class="r" style="align-items:flex-start;gap:6px"><button class="round" id="purifier" hidden><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11.5c0-1.4 2.9-2.5 6.5-2.5s6.5 1.1 6.5 2.5V20a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><ellipse cx="12" cy="11.5" rx="3.6" ry="1"/><path d="M9 16h.01M12 16h.01M15 16h.01M9 19h.01M12 19h.01M15 19h.01"/><path d="M8.5 6.5c-1-1.3 1-2.2 0-4M12 6c-1-1.3 1-2.2 0-4M15.5 6.5c-1-1.3 1-2.2 0-4"/></svg></i>Purifier</button><button class="round" data-do="focus" data-n="25" data-focus><i class="ti ti-clock"></i>Focus 25</button><button class="round on" data-do="focusStop" id=stop hidden><i class="ti ti-player-stop"></i>Stop</button><button class="round" data-ask="Going to bed?" data-yes="Sleep Macs and this screen" data-night="1" data-do="sleep"><i class="ti ti-zzz"></i>Sleep</button><button class="round" id="theme"><i class="ti ti-sun-moon" id="themeIcon"></i><span id="themeText">Auto</span></button><button class="round" data-s="alerts"><i class="ti ti-bell"></i>Alerts<span class="badge" id="badge" hidden></span></button></div></div>
   <div class="home">
     <div class="left">
       <div class="mac" role="button" id="mac1" data-do="monitor" data-n="1"><svg width="150" height="83" viewBox="0 0 40 22" class="art"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><svg width="44" height="25" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="words"><span class="n">Mac mini</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock1" data-do="lockMac" data-n="1" data-ask="Lock the Mac mini?"><i class="ti ti-lock"></i>Lock</button></div><div class="mac" role="button" id="mac2" data-do="monitor" data-n="2"><svg width="128" height="80" viewBox="0 0 40 25" class="art"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><svg width="42" height="26" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><span class="words"><span class="n">MacBook</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock2" data-do="lockMac" data-n="2" data-ask="Lock the MacBook?"><i class="ti ti-lock"></i>Lock</button></div>
@@ -278,7 +279,8 @@ touch-controls{display:none!important}
 <nav><div><button class="sel" data-s="home"><i class="ti ti-layout-grid"></i>Home</button><button data-s="desk"><i class="ti ti-adjustments"></i>Desk</button><button data-s="reminders"><i class="ti ti-checklist"></i>Reminders</button><button data-s="music"><i class="ti ti-music"></i>Music</button><button data-s="tv"><i class="ti ti-device-tv"></i>TV</button></div></nav>
 <div id="full"></div>
 <div id="toast" role="button"><i class="ti ti-bell" id="toastIcon"></i><span class="g"><b id="toastTitle"></b><span id="toastSub"></span></span></div>
-<div id="ask"><span id="question"></span><div><button id="no">Cancel</button><button id="yes">Yes</button></div></div>
+<div id="ask"><span id="question"></span><div><button id="no">Cancel</button><button id="only" hidden>This screen only</button><button id="yes">Yes</button></div></div>
+<div id="night" role="button" aria-label="Tap to wake" hidden><b id="nightClock"></b><span>Tap to wake</span></div>
 <div id="wait">Waiting for your Mac mini…<br>If it is asleep, wake it from your iPhone.</div>
 </div>
 <script>
@@ -287,7 +289,7 @@ const NS='urn:x-cast:local.deskbar',$=s=>document.querySelector(s),all=s=>[...do
 const COLORS=[['White',0,0,'#fff'],['Warm',.085,.52,'#FFC27A'],['Amber',.09,1,'#FF8A00'],['Red',0,1,'#FF3B45'],['Green',.4,1,'#35D07F'],['Blue',.6,1,'#2F8CFF'],['Purple',.73,.75,'#9B6BFF']];
 const ICONS={0:'briefcase',1:'moon-stars',2:'home'};
 const LOOKS={0:'linear-gradient(150deg,#8676FF,#4B37D6)',1:'linear-gradient(150deg,#5B6B9E,#1E2440)',2:'linear-gradient(150deg,#FFB36B,#B9541F)'};
-let theme='auto',seq=0,book,focusText='',st={},ctx=null,sender=null,heard=0,callSince=0,hidden=false,held=0,pending=null;
+let theme='auto',seq=0,book,focusText='',st={},ctx=null,sender=null,heard=0,callSince=0,hidden=false,held=0,pending=null,night=false;
 function send(m){if(ctx&&sender)ctx.sendCustomMessage(NS,sender,m);else console.log('would send',JSON.stringify(m))}
 function go(id){all('.screen').forEach(e=>e.classList.toggle('show',e.id===id));all('nav button').forEach(b=>b.classList.toggle('sel',b.dataset.s===(id==='alerts'?'home':id)));$('nav').style.display=id==='call'?'none':'flex'}
 function seg(id,n){all('#'+id+' button').forEach(b=>b.classList.toggle('sel',+b.dataset.n===n))}
@@ -400,7 +402,8 @@ function show(s){
   if(!s.call&&callSince){callSince=0;if($('#call').classList.contains('show'))go('home')}
   tick();overlay();
 }
-function tick(){const d=new Date();$('#clock').textContent=d.getHours()%12||12;$('#clock').textContent+=':'+String(d.getMinutes()).padStart(2,'0');
+function dark(on){$('#night').hidden=!on;if(on)tick()}
+function tick(){const d=new Date();$('#nightClock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=d.getHours()%12||12;$('#clock').textContent+=':'+String(d.getMinutes()).padStart(2,'0');
   $('#date').textContent=[d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),focusText].filter(Boolean).join(' · ');
   if(callSince){const min=Math.floor((Date.now()-callSince)/60000);$('#callFor').textContent="Please don't disturb"+(min?' · '+min+' min':'')}
   overlay();
@@ -408,8 +411,9 @@ function tick(){const d=new Date();$('#clock').textContent=d.getHours()%12||12;$
 COLORS.forEach(c=>{const b=el('button','sw');b.style.background=c[3];b.setAttribute('aria-label',c[0]);b.onclick=()=>{held=0;send({do:'color',hue:c[1],sat:c[2]})};$('#swatches').append(b)});
 all('[data-s]').forEach(b=>b.onclick=()=>{go(b.dataset.s);send({do:'screen',n:b.dataset.s})});
 $('#hub').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;if(e.target.closest('#full,.alert,.entry,.mac'))e.stopPropagation();const m={do:b.dataset.do};if(b.dataset.id!=null)m.n=b.dataset.id;if(b.dataset.n!=null)m.n=isNaN(b.dataset.n)?b.dataset.n:+b.dataset.n;
-  if(b.dataset.ask){pending=m;$('#question').textContent=b.dataset.ask;$('#ask').style.display='flex'}else send(m)});
-$('#yes').onclick=()=>{if(pending)send(pending);pending=null;$('#ask').style.display='none'};$('#no').onclick=()=>{pending=null;$('#ask').style.display='none'};
+  if(b.dataset.ask){pending=m;night=!!b.dataset.night;$('#yes').textContent=b.dataset.yes||'Yes';$('#only').hidden=!night;$('#question').textContent=b.dataset.ask;$('#ask').style.display='flex'}else send(m)});
+$('#yes').onclick=()=>{if(pending){send(pending);if(night)dark(true)}pending=null;$('#ask').style.display='none'};
+$('#only').onclick=()=>{pending=null;$('#ask').style.display='none';dark(true)};$('#night').onclick=e=>{e.stopPropagation();dark(false)};$('#no').onclick=()=>{pending=null;$('#ask').style.display='none'};
 $('#theme').onclick=()=>send({do:'theme',n:{auto:'light',light:'dark',dark:'auto'}[theme]});
 $('#power').onclick=()=>send({do:'light',n:(st.light&&st.light.on)?0:1});
 $('#purifier').onclick=()=>send({do:'purifier',n:st.air&&st.air.on?0:1});
