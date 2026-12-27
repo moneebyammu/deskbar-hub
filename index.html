@@ -135,23 +135,35 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 #desk{padding:16px 28px 84px;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
 #desk.show{display:grid}
 #desk .glass{border-radius:24px;min-width:0;min-height:0}
-#screenRows{grid-area:1/1/5/3;display:flex;gap:12px;min-height:0;align-items:stretch}
-#screenRows>.note{margin:auto;text-align:center}
-.pillar{flex:1;position:relative;overflow:hidden}
-.pillar s{position:absolute;left:0;right:0;bottom:0;height:var(--v);background:linear-gradient(180deg,#8D7CFF,#5A45E0)}
-.pillar .words{position:absolute;left:18px;right:8px;top:14px}.pillar .words b{display:block;font-size:34px}.pillar .words span{display:block;font-size:14px;line-height:1.3}
-.pillar>i{position:absolute;left:20px;bottom:18px;font-size:34px;color:#fff}
-.pillar.full .words{color:#fff}
-#screenRows .pillar input[type=range]{position:absolute;left:50%;top:50%;width:500px;height:320px;transform:translate(-50%,-50%) rotate(-90deg);opacity:0;background:none;touch-action:none}
-#screenRows .pillar input[type=range]::-webkit-slider-thumb{width:2px;height:320px}
+#deskLeft{grid-area:1/1/5/3;display:flex;flex-direction:column;gap:12px;min-height:0}
+#brightCard{flex:none;justify-content:flex-start;gap:8px;padding:12px 14px}#brightCard>b{font-size:15px}
+#screenRows{display:flex;flex-direction:column;gap:10px}
+.slide .head,.meter .head{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px}.slide .head span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide .track{position:relative;height:42px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.08)}
+.slide .track s{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:linear-gradient(90deg,#5A45E0,#8D7CFF)}
+.slide .track i{position:absolute;left:12px;top:10px;font-size:22px;color:#fff}
+#screenRows .slide input[type=range]{position:absolute;inset:0;width:100%;height:42px;opacity:0;background:none;touch-action:none}
+#screenRows .slide input[type=range]::-webkit-slider-thumb{width:2px;height:42px}
+.maccard{position:relative;overflow:hidden}
+.maccard .top .ico{display:flex}.maccard .top .ico svg{width:24px;height:auto}
+.maccard .chips{display:flex;gap:8px}.maccard .chip{flex:1;min-width:0;border-radius:13px;padding:4px 9px;background:rgba(255,255,255,.07)}
+.chip i{font-size:15px}.chip b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chip span{display:block;font-size:11px;opacity:.72;white-space:nowrap}
+#health{flex:1;min-height:0;padding:12px 16px}#health .name,#other .name{font-size:15px}
+#meters{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}.meter .head{margin-bottom:7px}
+.meter .track{height:8px;border-radius:9px;background:rgba(255,255,255,.10);overflow:hidden}.meter s{display:block;height:100%;border-radius:9px}
+#other{grid-area:4/3/5/5;padding:9px 12px}#oNote{margin:auto}#other .top .ico svg{width:20px}
+.day .maccard .chip,.day .slide .track,.day .meter .track{background:rgba(100,90,160,.11)}
 .tile-on{grid-area:1/3/2/7;padding:10px;display:flex;align-items:center}
 .tile-on .seg button{display:flex;align-items:center;justify-content:center;gap:10px;height:86px;font-size:19px;font-weight:600}
 .bento{display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px}
 .bento .top{display:flex;align-items:center;gap:10px}.bento .top>i{font-size:28px}.bento .name{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bento .seg button{padding:0;height:44px;font-size:15px}
-#keyboardCard{grid-area:2/3/5/5}#keyboardCard .top{justify-content:space-between}#keyboardCard .top>i{font-size:34px}#keyboardCard>.name{font-size:22px}
-#keyboardCard .kbkeys{justify-content:space-between;margin-top:8px}#keyboardCard .key{width:62px;height:62px;font-size:26px}
-#mouseCard{grid-area:2/5/3/7;padding:10px 14px}#mouseCard .top>i{font-size:24px}#mouseCard .name{font-size:15px}#mouseCard .batt{margin:0;gap:6px}#mouseCard .batt .note{display:none}
+#keyboardCard{grid-area:2/3/4/5;padding:10px 14px}#keyboardCard .name{font-size:16px}#keyboardCard .batt{margin:0;gap:6px}
+#kbPic{width:232px;height:84px;object-fit:contain;margin:0 auto}
+.keyrow{display:flex;align-items:center;justify-content:space-between}#keyboardCard .kbkeys{gap:8px}#keyboardCard .key{width:44px;height:44px;font-size:21px}
+#keyboardCard .seg button{height:36px;font-size:14px}
+#mouseCard{grid-area:2/5/3/7;flex-direction:row;align-items:center;gap:10px;padding:10px 12px}#mouseCard>.col{gap:8px;min-width:0}
+#mousePic{width:62px;height:92px;object-fit:contain;flex:none}#mouseCard .name{font-size:14px}#mouseCard .batt{margin:0;gap:5px}#mouseCard .batt .note{display:none}#mouseCard .seg button{height:40px;font-size:13px}
 #lamp{grid-area:3/5/5/7}#lamp .name{display:block;font-size:18px}#lamp .note{display:block;font-size:12px}
 #lamp .power{width:48px;height:48px;font-size:24px}
 #lamp input[type=range]{height:52px;border-radius:16px}#lamp input[type=range]::-webkit-slider-thumb{width:30px;height:44px;border-radius:12px}
@@ -224,10 +236,12 @@ touch-controls{display:none!important}
   </div>
 </section>
 <section class="screen" id="desk">
-  <div id="screenRows"></div>
+  <div id="deskLeft"><div class="bento glass" id="brightCard"><b>Brightness</b><div id="screenRows"></div></div>
+  <div class="bento glass maccard" id="health"><div class="top"><span class="ico"></span><span class="name g" id="hName">Mac mini now</span><span class="note" id="hUp"></span></div><div id="meters"></div><div class="chips" id="hChips"></div></div></div>
   <div class="tile-on glass"><div class="seg" id="monitor"><button data-do="monitor" data-n="1"><svg width="32" height="18" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>Mac mini</button><button data-do="monitor" data-n="2"><svg width="32" height="20" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg>MacBook</button></div></div>
-  <div class="bento glass" id="keyboardCard"><div class="top"><i class="ti ti-keyboard"></i><div class="batt" id="keyboardBatt"></div></div><span class="name" id="keyboardName">Keyboard</span><div><span class="note">Key light</span><div class="kbkeys"><button class="key" data-do="kbStep" data-n="down" aria-label="Keyboard dimmer"><i class="ti ti-minus"></i></button><button class="key" data-do="kbStep" data-n="up" aria-label="Keyboard brighter"><i class="ti ti-plus"></i></button><button class="key" id="kbLight" aria-label="Keyboard light"><i class="ti ti-bulb"></i></button></div></div><div class="seg" id="keyboard"><button data-do="keyboard" data-n="1">Mac mini</button><button data-do="keyboard" data-n="2">MacBook</button></div></div>
-  <div class="bento glass" id="mouseCard"><div class="top"><i class="ti ti-mouse"></i><span class="name g" id="mouseName">Mouse</span><div class="batt" id="mouseBatt"></div></div><div class="seg" id="mouse"><button data-do="mouse" data-n="1">Mac mini</button><button data-do="mouse" data-n="2">MacBook</button></div></div>
+  <div class="bento glass" id="keyboardCard"><div class="top"><span class="name g" id="keyboardName">Keyboard</span><div class="batt" id="keyboardBatt"></div></div><img id="kbPic" alt="" hidden><div class="keyrow"><span class="note">Key light</span><div class="kbkeys"><button class="key" data-do="kbStep" data-n="down" aria-label="Keyboard dimmer"><i class="ti ti-minus"></i></button><button class="key" data-do="kbStep" data-n="up" aria-label="Keyboard brighter"><i class="ti ti-plus"></i></button><button class="key" id="kbLight" aria-label="Keyboard light"><i class="ti ti-bulb"></i></button></div></div><div class="seg" id="keyboard"><button data-do="keyboard" data-n="1">Mac mini</button><button data-do="keyboard" data-n="2">MacBook</button></div></div>
+  <div class="bento glass maccard" id="other"><div class="top"><span class="ico"></span><span class="name g" id="oName">MacBook now</span><span class="note" id="oState"></span></div><div class="chips" id="oChips"></div><span class="note" id="oNote"></span></div>
+  <div class="bento glass" id="mouseCard"><img id="mousePic" alt="" hidden><div class="col g"><div class="top"><span class="name g" id="mouseName">Mouse</span><div class="batt" id="mouseBatt"></div></div><div class="seg" id="mouse"><button data-do="mouse" data-n="1">Mac mini</button><button data-do="mouse" data-n="2">MacBook</button></div></div></div>
   <div class="bento glass" id="lamp"><div class="top"><div class="g"><span class="name">Light strip</span><span class="note" id="lightText"></span></div><button class="power" id="power" aria-label="Light on or off"><i class="ti ti-power"></i></button></div><input type="range" id="level" min="1" max="100" value="70" style="--v:70%" aria-label="Light brightness"><div id="swatches"></div></div>
 </section>
 <section class="screen" id="reminders">
@@ -284,12 +298,28 @@ function scenes(list,on){const box=$('#scenes'),key=JSON.stringify([list,on]);if
     b.append(icon(n),icon(n,'art'),el('span','name',s.name));if(s.id===on){const t=el('span','tick-on');t.append(icon('check'));b.append(t)}box.append(b)})}
 function screens(list,quiet){const box=$('#screenRows'),key=JSON.stringify((list||[]).map(x=>[x.id,x.name]));
   if(box.dataset.key!==key){box.dataset.key=key;box.textContent='';
-    (list||[]).forEach(x=>{const row=el('div','pillar glass'),bar=el('input'),pct=el('b');bar.type='range';bar.min=0;bar.max=100;bar.dataset.id=x.id;bar.setAttribute('aria-label',x.name+' brightness');
-      bar.oninput=()=>{held=Date.now();pillar(row,+bar.value)};bar.onchange=()=>{held=Date.now();send({do:'bright',n:x.id,level:+bar.value})};
-      const words=el('div','words');words.append(pct,el('span',null,x.name));row.append(el('s'),words,icon('sun'),bar);box.append(row)});
+    (list||[]).forEach(x=>{const row=el('div','slide'),bar=el('input'),pct=el('b'),head=el('div','head'),track=el('div','track');bar.type='range';bar.min=0;bar.max=100;bar.dataset.id=x.id;bar.setAttribute('aria-label',x.name+' brightness');
+      bar.oninput=()=>{held=Date.now();slide(row,+bar.value)};bar.onchange=()=>{held=Date.now();send({do:'bright',n:x.id,level:+bar.value})};
+      head.append(el('span',null,x.name),pct);track.append(el('s'),icon('sun'),bar);row.append(head,track);box.append(row)});
     if(!box.children.length)box.append(el('span','note','No monitor answers to brightness right now'))}
-  if(quiet)(list||[]).forEach((x,i)=>pillar(box.children[i],x.level))}
-function pillar(row,v){row.querySelector('input').value=v;row.style.setProperty('--v',v+'%');row.classList.toggle('full',v>=84);row.querySelector('b').textContent=v+'%'}
+  if(quiet)(list||[]).forEach((x,i)=>slide(box.children[i],x.level))}
+function slide(row,v){row.querySelector('input').value=v;row.style.setProperty('--v',v+'%');row.querySelector('b').textContent=v+'%'}
+// The two Mac cards: each shows its Mac's picture by the name.
+function macArt(box,slot){if(box.dataset.slot===String(slot))return;box.dataset.slot=slot;const ico=box.querySelector('.ico'),small=$('#mac'+slot).querySelector('svg:not(.art)');ico.textContent='';if(small)ico.append(small.cloneNode(true))}
+function chips(box,list){const key=JSON.stringify(list);if(box.dataset.key===key)return;box.dataset.key=key;box.textContent='';
+  list.forEach(c=>{const d=el('div','chip'),i=icon(c[0]);i.style.color=c[3];d.append(i,el('b',null,c[1]),el('span',null,c[2]));box.append(d)})}
+function cards(h,o){
+  if(h){macArt($('#health'),h.slot);$('#hName').textContent=h.name+' now';$('#hUp').textContent=h.up==null?'':h.up<1?'up today':'up '+h.up+(h.up===1?' day':' days');
+    const m=$('#meters'),rows=[['Processor',h.cpu==null?'–':h.cpu+'%',h.cpu||0,'#35D07F'],['Memory',h.memUsed==null?'–':h.memUsed+' of '+h.memTotal+' GB',h.memTotal?h.memUsed*100/h.memTotal:0,'#F5A524'],['Storage free',h.free==null?'–':h.free+' GB',h.usedPct||0,'#2F8CFF']],key=JSON.stringify(rows);
+    if(m.dataset.key!==key){m.dataset.key=key;m.textContent='';rows.forEach(r=>{const row=el('div','meter'),head=el('div','head'),track=el('div','track'),fill=el('s');fill.style.width=Math.min(100,r[2])+'%';fill.style.background=r[3];head.append(el('span',null,r[0]),el('b',null,r[1]));track.append(fill);row.append(head,track);m.append(row)})}
+    const c=[];if(h.watts!=null)c.push(['bolt',h.watts+' W','from the wall','inherit']);if(h.speed)c.push(['wifi',h.speed,h.kind,'inherit']);chips($('#hChips'),c)}
+  if(o){macArt($('#other'),o.slot);$('#oName').textContent=o.name+' now';const linked=o.battery!=null||o.speed||o.watts!=null;$('#oState').textContent=linked?o.state:'';$('#oChips').hidden=!linked;$('#oNote').textContent=linked?'':o.state;
+    const c=[];if(o.battery!=null)c.push(['bolt',o.battery+'%',o.charging?'charging':'battery','#35D07F']);if(o.speed)c.push(['wifi',o.speed,o.kind,'#2F8CFF']);if(o.watts!=null)c.push(['plug',o.watts+' W','charger','#8D7CFF']);chips($('#oChips'),c)}}
+// Pictures come from the mini over the home network, never from this public page.
+const pics={};let asked={};
+function pictures(mouse){for(const [id,name] of [['kbPic','keyboard'],['mousePic',mouse]]){const img=$('#'+id);if(!name)continue;
+  if(pics[name]){if(img.getAttribute('src')!==pics[name])img.src=pics[name];img.hidden=false}else{img.hidden=true;if(!(Date.now()-asked[name]<8000)){asked[name]=Date.now();send({do:'pictures',n:name})}}}}
+function picture(d){if(typeof d.src==='string'&&d.src.startsWith('data:image/png;base64,')&&['keyboard','mxmaster','mouse'].includes(d.name)){pics[d.name]=d.src;pictures(st.pics)}}
 const APPS={phone:'phone',messages:'message',whatsapp:'brand-whatsapp',mail:'mail',outlook:'mail',teams:'brand-teams',slack:'brand-slack',instagram:'brand-instagram'};
 const appIcon=n=>APPS[String(n||'').toLowerCase().replace('microsoft','').replace(/[^a-z0-9]/g,'')]||'bell';
 function alerts(list){const badge=$('#badge');badge.hidden=!list.length;badge.textContent=list.length;
@@ -343,7 +373,7 @@ function show(s){
   $('#hub').classList.toggle('day',!!s.day);theme=s.theme||'auto';$('#themeText').textContent=theme[0].toUpperCase()+theme.slice(1);$('#themeIcon').className='ti ti-'+({light:'sun',dark:'moon'}[theme]||'sun-moon');
   seg('monitor',s.monitor);seg('keyboard',s.keyboard);
   screens(s.screens,quiet);batt('keyboard',s.kb,s.kbCharging);batt('mouse',s.mouse,s.mouseCharging);$('#mouseName').textContent=s.mouseName||'Mouse';$('#mouse').hidden=!s.mouseMoves;seg('mouse',s.mousePlace);
-  $('#kbLight').classList.toggle('on',!!s.kbLight);(s.locks||[]).forEach((ok,i)=>$('#lock'+(i+1)).hidden=!ok);
+  $('#kbLight').classList.toggle('on',!!s.kbLight);cards(s.health,s.other);pictures(s.pics);(s.locks||[]).forEach((ok,i)=>$('#lock'+(i+1)).hidden=!ok);
   const l=s.light||{};$('#power').classList.toggle('off',!l.on);tint(l);
   $('#lightText').textContent=s.lightHere===false?'Light not connected':l.on?l.level+'%':'Off';
   if(quiet){level($('#level'),l.level||1);all('.sw').forEach((b,i)=>b.classList.toggle('sel',Math.abs(COLORS[i][1]-l.hue)<.02&&Math.abs(COLORS[i][2]-l.sat)<.05))}
@@ -378,7 +408,7 @@ for(const [id,cmd] of [['level','level'],['vol','volume']]){const e=$('#'+id);e.
 tick();setInterval(tick,1000);
 if(window.cast&&cast.framework&&/CrKey/.test(navigator.userAgent)){
   ctx=cast.framework.CastReceiverContext.getInstance();
-  ctx.addCustomMessageListener(NS,e=>{sender=e.senderId;heard=Date.now();if(e.data&&e.data.type==='state')show(e.data)});
+  ctx.addCustomMessageListener(NS,e=>{sender=e.senderId;heard=Date.now();if(e.data&&e.data.type==='state')show(e.data);if(e.data&&e.data.type==='pictures')picture(e.data)});
   const ui=new cast.framework.ui.UiConfig();ui.touchScreenOptimizedApp=true;
   // After about ten minutes the Hub goes back to its clock and photos, unless something is "playing". So a blank
   // picture plays in a hidden player, again every nine minutes. (The way Home Assistant does it.)
