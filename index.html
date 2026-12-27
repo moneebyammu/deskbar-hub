@@ -158,6 +158,28 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 .day .strip.due{background:#FFF1E4;border-color:#F3B27A}.day .strip.due>i{color:#B4530B}.day .strip.due .g span{color:#8A4108}
 .day .cell{border-color:rgba(45,35,90,.45)}.day .cell::after{background:rgba(45,35,90,.45)}.day .cell s{background:#1F9D68}.day .cell.mid s{background:#D98E10}.day .cell.low s{background:#E0453D}
 .day #toast{background:#fff;border-color:rgba(45,35,90,.12);color:#17141F}.day #toast span{color:#565166}.day #toast>i{color:#6654ED}
+/* Home: controls on the left, your day on the right. */
+.home{display:flex;gap:12px;flex:1;min-height:0}
+.left{width:470px;flex:none;display:flex;flex-direction:column;gap:10px;min-height:0}
+.left .mac{flex:none;height:92px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:0 16px 0 22px}
+.left .mac>svg:not(.art){flex:none}.left .mac .art{right:74px;bottom:-14px}
+.left .mac .words{flex:1;min-width:0}.left .mac .words .n{font-size:25px}.left .mac .words .st{font-size:14px;margin-top:0;opacity:.75}.left .mac .words .ln{display:none}
+.left .mac .lock{position:relative;right:auto;top:auto;flex:none;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;font-size:0}.left .mac .lock i{font-size:23px}
+#scenes{display:flex;gap:10px;flex:1;min-height:0}
+#scenes .scene{flex:1;height:auto;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:14px 18px;border-radius:22px}
+#scenes .scene>i{font-size:28px}#scenes .scene>i.art{right:-12px;bottom:-24px;font-size:118px}#scenes .scene .name{font-size:20px;max-width:100%}
+#scenes .tick-on{position:absolute;right:14px;top:14px;margin:0}
+#tvStrip{height:72px;flex:none;border-radius:22px;padding:0 12px 0 18px;display:flex;align-items:center;gap:9px}
+#tvStrip>i{font-size:26px}#tvStrip .g b{font-size:18px;margin-left:5px}
+#day{flex:1;min-width:0;border-radius:24px;padding:14px 20px 4px;display:flex;flex-direction:column;overflow:hidden}
+.dayhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px}
+.entry{display:flex;align-items:center;gap:13px;height:68px;flex:none;border-top:1px solid rgba(255,255,255,.10)}
+.entry .what{width:44px;height:44px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-size:23px;color:#fff}
+.entry .g b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entry .g span{display:block;font-size:13px;color:#CFCBDB;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry .g span.late{color:#FF9C8F}
+#dayRows .empty{margin:90px auto;font-size:18px}
+#weather #hl{display:none}#weather{padding:10px 16px;border-radius:20px}#weather>i{font-size:34px}#weather b{font-size:28px}
+.day #day{background:rgba(255,255,255,.75)}.day .entry{border-color:rgba(45,35,90,.10)}.day .entry .g span{color:#565166}.day .entry .g span.late{color:#C62F22}
 [hidden]{display:none!important}
 /* Google's Cast software lays this invisible layer over the whole screen, and it swallows every tap. */
 touch-controls{display:none!important}
@@ -167,18 +189,13 @@ touch-controls{display:none!important}
   <div class="top"><div><div class="clock" id="clock"></div><div class="date" id="date"></div></div>
     <div class="glass" id="weather" hidden><i class="ti ti-sun" id="skyIcon"></i><div><b id="temp"></b><span id="sky"></span></div><span class="hl" id="hl"></span></div>
     <div class="r" style="align-items:flex-start;gap:6px"><button class="round" data-do="focus" data-n="25" data-focus><i class="ti ti-clock"></i>Focus 25</button><button class="round" data-do="focus" data-n="50" data-focus><i class="ti ti-clock-hour-9"></i>Focus 50</button><button class="round on" data-do="focusStop" id=stop hidden><i class="ti ti-player-stop"></i>Stop</button><button class="round" data-ask="Put both Macs to sleep? This screen stops until you wake the Mac mini." data-do="sleep"><i class="ti ti-zzz"></i>Sleep</button><button class="round" id="theme"><i class="ti ti-sun-moon" id="themeIcon"></i><span id="themeText">Auto</span></button><button class="round" data-s="alerts"><i class="ti ti-bell"></i>Alerts<span class="badge" id="badge" hidden></span></button></div></div>
-  <div class="row"><div class="mac" role="button" id="mac1" data-do="monitor" data-n="1"><svg width="250" height="138" viewBox="0 0 40 22" class="art"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><svg width="54" height="30" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="words"><span class="n">Mac mini</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock1" data-do="lockMac" data-n="1" data-ask="Lock the Mac mini?"><i class="ti ti-lock"></i>Lock</button></div><div class="mac" role="button" id="mac2" data-do="monitor" data-n="2"><svg width="230" height="143" viewBox="0 0 40 25" class="art"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><svg width="52" height="32" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><span class="words"><span class="n">MacBook</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock2" data-do="lockMac" data-n="2" data-ask="Lock the MacBook?"><i class="ti ti-lock"></i>Lock</button></div></div>
-  <div class="r" id="scenes" style="gap:12px"></div>
-  <div class="strips">
-    <div class="strip glass" id="meetStrip" hidden><span class="meet-ring"><i class="ti ti-video"></i></span><span class="g"><b id="meetTitle"></b><span id="meetWhen"></span></span></div>
-    <div class="side" id="slot">
-      <button class="strip pill glass" id="next" data-s="reminders"><i class="ti ti-bell"></i><em id="nextList"></em><b id="nextTitle">Reminders</b><span id="nextWhen"></span><span class="more" id="nextMore"></span></button>
-      <div class="strip due" id="dueStrip" hidden><i class="ti ti-credit-card"></i><span class="g"><b id="dueTitle"></b><span id="dueSub"></span></span><button class="paid" id="duePaid" data-do="paid"><i class="ti ti-check"></i>Paid</button></div>
+  <div class="home">
+    <div class="left">
+      <div class="mac" role="button" id="mac1" data-do="monitor" data-n="1"><svg width="150" height="83" viewBox="0 0 40 22" class="art"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><svg width="44" height="25" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="words"><span class="n">Mac mini</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock1" data-do="lockMac" data-n="1" data-ask="Lock the Mac mini?"><i class="ti ti-lock"></i>Lock</button></div><div class="mac" role="button" id="mac2" data-do="monitor" data-n="2"><svg width="128" height="80" viewBox="0 0 40 25" class="art"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><svg width="42" height="26" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><span class="words"><span class="n">MacBook</span><span class="st"></span><span class="ln"></span></span><button class="lock" id="lock2" data-do="lockMac" data-n="2" data-ask="Lock the MacBook?"><i class="ti ti-lock"></i>Lock</button></div>
+      <div id="scenes"></div>
+      <div class="glass" id="tvStrip" hidden><i class="ti ti-device-tv"></i><span class="g"><b>TV</b></span><button class="key" data-do="tv" data-n="down" aria-label="TV quieter"><i class="ti ti-volume-2"></i></button><button class="key" data-do="tv" data-n="up" aria-label="TV louder"><i class="ti ti-volume"></i></button><button class="key" data-do="tv" data-n="mute" aria-label="TV mute"><i class="ti ti-volume-off"></i></button><button class="key main" data-do="tv" data-n="power" aria-label="TV power"><i class="ti ti-power"></i></button></div>
     </div>
-  </div>
-  <div class="strips" id="row2" hidden>
-    <div class="strip glass" id="songStrip"><span class="key main" style="border-radius:13px;width:44px;height:44px"><i class="ti ti-music"></i></span><span class="g"><b id="song2"></b><span id="artist2"></span></span><button class="key main" data-do="music" data-n="toggle" aria-label="Play or pause the song"><i class="ti ti-player-pause" id="play2"></i></button><button class="key" data-do="music" data-n="next" aria-label="Next song"><i class="ti ti-player-skip-forward"></i></button></div>
-    <div class="strip glass side" id="tvStrip" style="padding-left:16px"><i class="ti ti-device-tv"></i><span class="g"><b>TV</b><span>On</span></span><button class="key" data-do="tv" data-n="down" aria-label="TV quieter"><i class="ti ti-volume-2"></i></button><button class="key" data-do="tv" data-n="up" aria-label="TV louder"><i class="ti ti-volume"></i></button><button class="key" data-do="tv" data-n="mute" aria-label="TV mute"><i class="ti ti-volume-off"></i></button><button class="key main" data-do="tv" data-n="power" aria-label="TV power"><i class="ti ti-power"></i></button></div>
+    <div class="glass" id="day"><div class="dayhead"><b>Your day</b><span class="note" id="dayMore"></span></div><div id="dayRows"></div></div>
   </div>
 </section>
 <section class="screen" id="desk">
@@ -254,7 +271,6 @@ function screens(list,quiet){const box=$('#screenRows'),key=JSON.stringify((list
 const APPS={phone:'phone',messages:'message',whatsapp:'brand-whatsapp',mail:'mail',outlook:'mail',teams:'brand-teams',slack:'brand-slack',instagram:'brand-instagram'};
 const appIcon=n=>APPS[String(n||'').toLowerCase().replace('microsoft','').replace(/[^a-z0-9]/g,'')]||'bell';
 function alerts(list){const badge=$('#badge');badge.hidden=!list.length;badge.textContent=list.length;
-  const due=list.find(a=>a.kind==='card');$('#dueStrip').hidden=!due;if(due){$('#next').hidden=true;$('#dueTitle').textContent=due.title;$('#dueSub').textContent=due.sub;const p=$('#duePaid');p.hidden=!due.payable;p.dataset.id=due.id;p.dataset.ask='Mark '+due.title+' as paid?'}
   $('#clearAll').hidden=!list.some(a=>a.kind!=='card');
   const box=$('#alertList'),key=JSON.stringify(list);if(box.dataset.key===key)return;box.dataset.key=key;box.textContent='';
   if(!list.length){box.append(el('div','empty','Nothing needs you right now.'));return}
@@ -263,6 +279,13 @@ function alerts(list){const badge=$('#badge');badge.hidden=!list.length;badge.te
     if(a.kind==='card'){if(a.payable){const b=el('button','act main','Paid');b.dataset.do='paid';b.dataset.id=a.id;b.dataset.ask='Mark '+a.title+' as paid?';row.append(b)}}
     else{if(a.kind==='reminder'){const d=el('button','act main','Done');d.dataset.do='remind';d.dataset.id=a.rem;row.append(d)}const b=el('button','act','Dismiss');b.dataset.do='close';b.dataset.id=a.id;row.append(b)}
     box.append(row)})}
+function today(list,more){$('#dayMore').textContent=more?more+' more':'';
+  const box=$('#dayRows'),rows=list.map(x=>{const left=x.starts?Math.round((x.starts*1000-Date.now())/60000):0;return Object.assign({},x,{sub:x.sub+(left>0?' · in '+left+' min':'')})}),key=JSON.stringify(rows);
+  if(box.dataset.key===key)return;box.dataset.key=key;box.textContent='';if(!rows.length){box.append(el('div','empty','Nothing planned.'));return}
+  const look={card:['credit-card','#D9731A'],meeting:['video','#6654ED'],reminder:['bell','#B8860B']};
+  rows.forEach(x=>{const row=el('div','entry'),what=el('span','what'),text=el('span','g'),l=look[x.kind];what.style.background=l[1];what.append(icon(l[0]));text.append(el('b',null,x.title),el('span',x.late?'late':null,x.sub));row.append(what,text);
+    if(x.kind==='card'&&x.payable){const b=el('button','paid','Paid');b.dataset.do='paid';b.dataset.id=x.id;b.dataset.ask='Mark '+x.title+' as paid?';row.append(b)}
+    if(x.kind==='reminder')row.onclick=()=>{go('reminders');send({do:'screen',n:'reminders'})};box.append(row)})}
 const clockLeft=sec=>{sec=Math.max(0,sec);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
 function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let kind=null;
   if(!s.call){if(p)kind=['rem',p.id];else if(m&&m.full&&m.starts*1000>Date.now())kind=['meet',m.id];else if(n)kind=['nudge',n.until?'run':'ask']}
@@ -276,14 +299,11 @@ function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let
         else{over='You have been at the desk for '+(n.minutes>=60?Math.floor(n.minutes/60)+(n.minutes<120?' hour':' hours'):n.minutes+' minutes');what='Stand up and drink some water';line='Skipped during calls and Focus';button('player-play','Start a 2 minute break',['breakStart'],1);button('clock','In 10 minutes',['breakSnooze']);button('x','Skip',['breakSkip'])}}
       box.style.setProperty('--full',tint);box.append(el('div','over',over),el('div','what',what));if(kind[0]!=='rem')box.append(el('div','count'));box.append(el('div','line',line),acts)}}
   const c=box.querySelector('.count');if(c)c.textContent=kind[0]==='meet'?clockLeft(Math.round(m.starts-Date.now()/1000)):n.until?clockLeft(Math.round(n.until-Date.now()/1000)):'02:00';
-  if(m){const left=Math.round((m.starts*1000-Date.now())/60000);$('#meetWhen').textContent=m.time+(left>0&&left<120?' · in '+left+' min':'')}}
-function macs(list){(list||[]).forEach((m,i)=>{const b=$('#mac'+(i+1));b.classList.toggle('on',!!m.on);b.querySelector('.st').textContent=m.state;b.querySelector('.ln').textContent=(m.lines||[]).join(' · ')})}
+  today(s.today||[],s.todayMore)}
+function macs(list){(list||[]).forEach((m,i)=>{const b=$('#mac'+(i+1));b.classList.toggle('on',!!m.on);b.querySelector('.st').textContent=[m.state,((m.lines||[])[0]||'').replace(' from the wall','')].filter(Boolean).join(' · ');b.querySelector('.ln').textContent=(m.lines||[]).join(' · ')})}
 function sky(w,day){$('#weather').hidden=!w;if(!w)return;const c=w.code,n=c===0?(day?'sun':'moon'):c<=3?'cloud':c<=48?'mist':c>=95?'cloud-storm':c>=71&&c<=77||c===85||c===86?'cloud-snow':'cloud-rain';
-  $('#skyIcon').className='ti ti-'+n;$('#temp').textContent=w.temp+'°';$('#sky').textContent=w.city+' · '+w.text;$('#hl').textContent='';$('#hl').append('High '+w.high+'°',el('br'),'Low '+w.low+'°')}
-function reminders(r){const items=r.items||[],open=items.filter(x=>!x.done),first=open[0],box=$('#list');
-  $('#next').hidden=!r.on||!$('#dueStrip').hidden;$('#nextTitle').textContent=!r.allowed?'Allow Reminders on your Mac mini':first?first.title:'Nothing to do';
-  $('#nextWhen').textContent=first?first.when:'';$('#nextMore').textContent=r.left>1?(r.left-1)+' more':'';
-  const first_=first&&first.list;$('#nextList').hidden=!first_;$('#nextList').textContent=first_||'';
+  $('#skyIcon').className='ti ti-'+n;$('#temp').textContent=w.temp+'°';$('#sky').textContent=w.city+' · '+w.high+'° / '+w.low+'°';$('#hl').textContent='';$('#hl').append('High '+w.high+'°',el('br'),'Low '+w.low+'°')}
+function reminders(r){const items=r.items||[],box=$('#list');
   const chips=$('#chips'),ck=JSON.stringify([r.on&&r.allowed,r.list,r.all,r.lists]);if(chips.dataset.key!==ck){chips.dataset.key=ck;chips.textContent='';
     if(r.on&&r.allowed)[{name:'',label:'All',count:r.all},...(r.lists||[])].forEach(x=>{const b=el('button',x.name===r.list?'sel':'',x.label||x.name);b.dataset.do='remindList';b.dataset.id=x.name;b.append(el('span',null,x.count));chips.append(b)})}
   const why=!r.on?'Turn on Reminders in Desk Bar settings on your Mac mini.':!r.allowed?'Allow Desk Bar to use Reminders on your Mac mini.':!items.length?'Nothing to do. Add one with Siri on your iPhone.':'';
@@ -302,15 +322,14 @@ function show(s){
   seg('monitor',s.monitor);seg('keyboard',s.keyboard);
   screens(s.screens,quiet);batt('keyboard',s.kb,s.kbCharging);batt('mouse',s.mouse,s.mouseCharging);$('#mouseName').textContent=s.mouseName||'Mouse';$('#mouse').hidden=!s.mouseMoves;seg('mouse',s.mousePlace);
   $('#kbLight').classList.toggle('on',!!s.kbLight);(s.locks||[]).forEach((ok,i)=>$('#lock'+(i+1)).hidden=!ok);
-  $('#meetStrip').hidden=!s.meeting;if(s.meeting)$('#meetTitle').textContent=s.meeting.title;
   const l=s.light||{};$('#power').classList.toggle('off',!l.on);tint(l);
   $('#lightText').textContent=s.lightHere===false?'Light not connected':l.on?l.level+'%':'Off';
   if(quiet){level($('#level'),l.level||1);all('.sw').forEach((b,i)=>b.classList.toggle('sel',Math.abs(COLORS[i][1]-l.hue)<.02&&Math.abs(COLORS[i][2]-l.sat)<.05))}
   $('#stop').hidden=!s.focus;all('[data-focus]').forEach(b=>b.hidden=!!s.focus);focusText=s.focus||'';
-  $('#dueStrip').hidden=!(s.alerts||[]).some(a=>a.kind==='card');reminders(s.reminders||{on:false,items:[]});alerts(s.alerts||[]);
+  reminders(s.reminders||{on:false,items:[]});alerts(s.alerts||[]);
   const m=s.music||{};seg('musicMac',m.mac);$('#song').textContent=m.title||'Nothing playing';$('#artist').textContent=m.title?[m.artist,m.app].filter(Boolean).join(' · '):'Play and pause still work';
   $('#playIcon').className='ti ti-player-'+(m.playing?'pause':'play');
-  $('#songStrip').hidden=!s.songStrip;$('#tvStrip').hidden=!s.tvStrip;$('#row2').hidden=!s.songStrip&&!s.tvStrip;$('#song2').textContent=m.title||'';$('#artist2').textContent=[m.artist,m.app].filter(Boolean).join(' · ');$('#play2').className='ti ti-player-'+(m.playing?'pause':'play');
+  $('#tvStrip').hidden=!s.tvStrip;
   const n=s.toast;$('#toast').style.display=n&&!s.call?'flex':'none';if(n){$('#toast').dataset.id=n.id;$('#toastIcon').className='ti ti-'+appIcon(n.app);$('#toastTitle').textContent=n.title||n.app;$('#toastSub').textContent=[n.title?n.app:'',n.text].filter(Boolean).join(' · ')}
   const v=m.volume;$('#vol').disabled=v==null;if(quiet)level($('#vol'),v==null?0:v);$('#pct').textContent=v==null?'Fixed':$('#vol').value+'%';
   const t=s.tv||{};$('#tvName').textContent=t.name||'TV';$('#tvState').textContent=t.paired?(t.linked?'Connected':'Paired'):'Pair it in Desk Bar settings';
@@ -325,7 +344,7 @@ function tick(){const d=new Date();$('#clock').textContent=d.getHours()%12||12;$
   if(ctx)$('#wait').style.display=Date.now()-heard>25000?'flex':'none'}
 COLORS.forEach(c=>{const b=el('button','sw');b.style.background=c[3];b.setAttribute('aria-label',c[0]);b.onclick=()=>{held=0;send({do:'color',hue:c[1],sat:c[2]})};$('#swatches').append(b)});
 all('[data-s]').forEach(b=>b.onclick=()=>{go(b.dataset.s);send({do:'screen',n:b.dataset.s})});
-$('#hub').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;if(e.target.closest('#full,.alert,.strips,.mac'))e.stopPropagation();const m={do:b.dataset.do};if(b.dataset.id!=null)m.n=b.dataset.id;if(b.dataset.n!=null)m.n=isNaN(b.dataset.n)?b.dataset.n:+b.dataset.n;
+$('#hub').addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(!b)return;if(e.target.closest('#full,.alert,.entry,.mac'))e.stopPropagation();const m={do:b.dataset.do};if(b.dataset.id!=null)m.n=b.dataset.id;if(b.dataset.n!=null)m.n=isNaN(b.dataset.n)?b.dataset.n:+b.dataset.n;
   if(b.dataset.ask){pending=m;$('#question').textContent=b.dataset.ask;$('#ask').style.display='flex'}else send(m)});
 $('#yes').onclick=()=>{if(pending)send(pending);pending=null;$('#ask').style.display='none'};$('#no').onclick=()=>{pending=null;$('#ask').style.display='none'};
 $('#theme').onclick=()=>send({do:'theme',n:{auto:'light',light:'dark',dark:'auto'}[theme]});
