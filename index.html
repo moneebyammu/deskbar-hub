@@ -131,7 +131,31 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 .alert .g b{display:block;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alert .g span{display:block;font-size:14px;color:#CFCBDB;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .act{flex:none;height:46px;padding:0 22px;border-radius:99px;font-size:15px;font-weight:600;background:rgba(0,0,0,.32)}.act.main{background:#6654ED;color:#fff}
 /* Desk */
-#desk{padding:16px 28px 84px;gap:11px}
+/* Desk: tiles, the monitors standing tall on the left. */
+#desk{padding:16px 28px 84px;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+#desk.show{display:grid}
+#desk .glass{border-radius:24px;min-width:0;min-height:0}
+#screenRows{grid-area:1/1/5/3;display:flex;gap:12px;min-height:0;align-items:stretch}
+#screenRows>.note{margin:auto;text-align:center}
+.pillar{flex:1;position:relative;overflow:hidden}
+.pillar s{position:absolute;left:0;right:0;bottom:0;height:var(--v);background:linear-gradient(180deg,#8D7CFF,#5A45E0)}
+.pillar .words{position:absolute;left:18px;right:8px;top:14px}.pillar .words b{display:block;font-size:34px}.pillar .words span{display:block;font-size:14px;line-height:1.3}
+.pillar>i{position:absolute;left:20px;bottom:18px;font-size:34px;color:#fff}
+.pillar.full .words{color:#fff}
+#screenRows .pillar input[type=range]{position:absolute;left:50%;top:50%;width:500px;height:320px;transform:translate(-50%,-50%) rotate(-90deg);opacity:0;background:none;touch-action:none}
+#screenRows .pillar input[type=range]::-webkit-slider-thumb{width:2px;height:320px}
+.tile-on{grid-area:1/3/2/7;padding:10px;display:flex;align-items:center}
+.tile-on .seg button{display:flex;align-items:center;justify-content:center;gap:10px;height:86px;font-size:19px;font-weight:600}
+.bento{display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px}
+.bento .top{display:flex;align-items:center;gap:10px}.bento .top>i{font-size:28px}.bento .name{font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bento .seg button{padding:0;height:44px;font-size:15px}
+#keyboardCard{grid-area:2/3/5/5}#keyboardCard .top{justify-content:space-between}#keyboardCard .top>i{font-size:34px}#keyboardCard>.name{font-size:22px}
+#keyboardCard .kbkeys{justify-content:space-between;margin-top:8px}#keyboardCard .key{width:62px;height:62px;font-size:26px}
+#mouseCard{grid-area:2/5/3/7;padding:10px 14px}#mouseCard .top>i{font-size:24px}#mouseCard .name{font-size:15px}#mouseCard .batt{margin:0;gap:6px}#mouseCard .batt .note{display:none}
+#lamp{grid-area:3/5/5/7}#lamp .name{display:block;font-size:18px}#lamp .note{display:block;font-size:12px}
+#lamp .power{width:48px;height:48px;font-size:24px}
+#lamp input[type=range]{height:52px;border-radius:16px}#lamp input[type=range]::-webkit-slider-thumb{width:30px;height:44px;border-radius:12px}
+#swatches{display:flex;justify-content:space-between;padding:0 3px}#swatches .sw{width:30px;height:30px}
 .panel{border-radius:24px;padding:13px 20px;display:flex;flex-direction:column;gap:11px;flex:none}
 .panel h2{font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px}.panel h2 i{font-size:24px}
 .screenrow{display:flex;align-items:center;gap:18px}.screenrow>span{width:190px;flex:none;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden}.screenrow>b{width:52px;text-align:right;font-size:17px}
@@ -161,12 +185,12 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 /* Home: controls on the left, your day on the right. */
 .home{display:flex;gap:12px;flex:1;min-height:0}
 .left{width:470px;flex:none;display:flex;flex-direction:column;gap:10px;min-height:0}
-.left .mac{flex:none;height:92px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:0 16px 0 22px}
+.left .mac{flex:none;height:108px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;padding:0 16px 0 22px}
 .left .mac>svg:not(.art){flex:none}.left .mac .art{right:74px;bottom:-14px}
-.left .mac .words{flex:1;min-width:0}.left .mac .words .n{font-size:25px}.left .mac .words .st{font-size:14px;margin-top:0;opacity:.75}.left .mac .words .ln{display:none}
+.left .mac .words{flex:1;min-width:0}.left .mac .words .n{font-size:25px}.left .mac .words .st{font-size:14px;margin-top:0;opacity:.85}.left .mac .words .ln{display:block;font-size:13px;margin-top:3px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .left .mac .lock{position:relative;right:auto;top:auto;flex:none;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;font-size:0}.left .mac .lock i{font-size:23px}
 #scenes{display:flex;gap:10px;flex:1;min-height:0}
-#scenes .scene{flex:1;height:auto;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:14px 18px;border-radius:22px}
+#scenes .scene{flex:1;height:auto;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:10px 18px;border-radius:22px;min-height:0}
 #scenes .scene>i{font-size:28px}#scenes .scene>i.art{right:-12px;bottom:-24px;font-size:118px}#scenes .scene .name{font-size:20px;max-width:100%}
 #scenes .tick-on{position:absolute;right:14px;top:14px;margin:0}
 #tvStrip{height:72px;flex:none;border-radius:22px;padding:0 12px 0 18px;display:flex;align-items:center;gap:9px}
@@ -178,7 +202,8 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 .entry .g b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entry .g span{display:block;font-size:13px;color:#CFCBDB;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .entry .g span.late{color:#FF9C8F}
 #dayRows .empty{margin:90px auto;font-size:18px}
-#weather #hl{display:none}#weather{padding:10px 16px;border-radius:20px}#weather>i{font-size:34px}#weather b{font-size:28px}
+#weather #hl{display:none}#weather{padding:10px 16px;border-radius:20px}
+#hub #weather,.day#hub #weather,.day #weather{background:none;border-color:transparent;box-shadow:none;backdrop-filter:none}#weather>i{font-size:52px}#weather b{font-size:42px;line-height:1.1}#weather span{font-size:15px}
 .day #day{background:rgba(255,255,255,.75)}.day .entry{border-color:rgba(45,35,90,.10)}.day .entry .g span{color:#565166}.day .entry .g span.late{color:#C62F22}
 [hidden]{display:none!important}
 /* Google's Cast software lays this invisible layer over the whole screen, and it swallows every tap. */
@@ -199,15 +224,11 @@ touch-controls{display:none!important}
   </div>
 </section>
 <section class="screen" id="desk">
-  <div class="panel glass"><div class="r" style="justify-content:space-between"><h2><i class="ti ti-device-desktop"></i>Monitors</h2><div class="r" style="gap:12px"><span class="note">Show</span><div class="seg" style="width:220px" id="monitor"><button data-do="monitor" data-n="1">Mac mini</button><button data-do="monitor" data-n="2">MacBook</button></div></div></div><div class="col" id="screenRows" style="gap:11px"></div></div>
-  <div class="row" style="gap:12px"><div class="dev glass" id="keyboardCard" style="width:620px;flex:none"><div class="head"><i class="ti ti-keyboard"></i><div class="g"><span class="name" id="keyboardName">Keyboard</span><div class="batt" id="keyboardBatt"></div></div><div class="seg" id="keyboard"><button data-do="keyboard" data-n="1">Mac mini</button><button data-do="keyboard" data-n="2">MacBook</button></div></div><div class="kbkeys"><button class="key" id="kbLight" aria-label="Keyboard light"><i class="ti ti-bulb"></i></button><button class="key" data-do="kbStep" data-n="down" aria-label="Keyboard dimmer"><i class="ti ti-minus"></i></button><button class="key" data-do="kbStep" data-n="up" aria-label="Keyboard brighter"><i class="ti ti-plus"></i></button><span class="note">Keyboard light</span></div></div><div class="dev glass" id="mouseCard" style="flex:1"><div class="head"><i class="ti ti-mouse"></i><div class="g"><span class="name" id="mouseName">Mouse</span><div class="batt" id="mouseBatt"></div></div></div><div class="seg" style="width:100%" id="mouse"><button data-do="mouse" data-n="1">Mac mini</button><button data-do="mouse" data-n="2">MacBook</button></div></div></div>
-  <div class="light glass">
-    <button class="power" id="power" aria-label="Light on or off"><i class="ti ti-bulb"></i></button>
-    <div class="col g" style="gap:14px">
-      <div class="r" style="justify-content:space-between"><div class="r" style="gap:14px;padding-left:4px" id="swatches"></div><b id="lightText" style="font-size:22px"></b></div>
-      <input type="range" id="level" min="1" max="100" value="70" style="--v:70%" aria-label="Brightness">
-    </div>
-  </div>
+  <div id="screenRows"></div>
+  <div class="tile-on glass"><div class="seg" id="monitor"><button data-do="monitor" data-n="1"><svg width="32" height="18" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>Mac mini</button><button data-do="monitor" data-n="2"><svg width="32" height="20" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg>MacBook</button></div></div>
+  <div class="bento glass" id="keyboardCard"><div class="top"><i class="ti ti-keyboard"></i><div class="batt" id="keyboardBatt"></div></div><span class="name" id="keyboardName">Keyboard</span><div><span class="note">Key light</span><div class="kbkeys"><button class="key" data-do="kbStep" data-n="down" aria-label="Keyboard dimmer"><i class="ti ti-minus"></i></button><button class="key" data-do="kbStep" data-n="up" aria-label="Keyboard brighter"><i class="ti ti-plus"></i></button><button class="key" id="kbLight" aria-label="Keyboard light"><i class="ti ti-bulb"></i></button></div></div><div class="seg" id="keyboard"><button data-do="keyboard" data-n="1">Mac mini</button><button data-do="keyboard" data-n="2">MacBook</button></div></div>
+  <div class="bento glass" id="mouseCard"><div class="top"><i class="ti ti-mouse"></i><span class="name g" id="mouseName">Mouse</span><div class="batt" id="mouseBatt"></div></div><div class="seg" id="mouse"><button data-do="mouse" data-n="1">Mac mini</button><button data-do="mouse" data-n="2">MacBook</button></div></div>
+  <div class="bento glass" id="lamp"><div class="top"><div class="g"><span class="name">Light strip</span><span class="note" id="lightText"></span></div><button class="power" id="power" aria-label="Light on or off"><i class="ti ti-power"></i></button></div><input type="range" id="level" min="1" max="100" value="70" style="--v:70%" aria-label="Light brightness"><div id="swatches"></div></div>
 </section>
 <section class="screen" id="reminders">
   <div class="r" style="justify-content:space-between"><h1>Reminders</h1><div id="chips"></div></div>
@@ -263,11 +284,12 @@ function scenes(list,on){const box=$('#scenes'),key=JSON.stringify([list,on]);if
     b.append(icon(n),icon(n,'art'),el('span','name',s.name));if(s.id===on){const t=el('span','tick-on');t.append(icon('check'));b.append(t)}box.append(b)})}
 function screens(list,quiet){const box=$('#screenRows'),key=JSON.stringify((list||[]).map(x=>[x.id,x.name]));
   if(box.dataset.key!==key){box.dataset.key=key;box.textContent='';
-    (list||[]).forEach(x=>{const row=el('div','screenrow'),bar=el('input'),pct=el('b');bar.type='range';bar.min=0;bar.max=100;bar.dataset.id=x.id;bar.setAttribute('aria-label',x.name+' brightness');
-      bar.oninput=()=>{held=Date.now();level(bar,+bar.value);pct.textContent=bar.value+'%'};bar.onchange=()=>{held=Date.now();send({do:'bright',n:x.id,level:+bar.value})};
-      row.append(el('span',null,x.name),bar,pct);box.append(row)});
+    (list||[]).forEach(x=>{const row=el('div','pillar glass'),bar=el('input'),pct=el('b');bar.type='range';bar.min=0;bar.max=100;bar.dataset.id=x.id;bar.setAttribute('aria-label',x.name+' brightness');
+      bar.oninput=()=>{held=Date.now();pillar(row,+bar.value)};bar.onchange=()=>{held=Date.now();send({do:'bright',n:x.id,level:+bar.value})};
+      const words=el('div','words');words.append(pct,el('span',null,x.name));row.append(el('s'),words,icon('sun'),bar);box.append(row)});
     if(!box.children.length)box.append(el('span','note','No monitor answers to brightness right now'))}
-  if(quiet)(list||[]).forEach((x,i)=>{const row=box.children[i];level(row.querySelector('input'),x.level);row.querySelector('b').textContent=x.level+'%'})}
+  if(quiet)(list||[]).forEach((x,i)=>pillar(box.children[i],x.level))}
+function pillar(row,v){row.querySelector('input').value=v;row.style.setProperty('--v',v+'%');row.classList.toggle('full',v>=84);row.querySelector('b').textContent=v+'%'}
 const APPS={phone:'phone',messages:'message',whatsapp:'brand-whatsapp',mail:'mail',outlook:'mail',teams:'brand-teams',slack:'brand-slack',instagram:'brand-instagram'};
 const appIcon=n=>APPS[String(n||'').toLowerCase().replace('microsoft','').replace(/[^a-z0-9]/g,'')]||'bell';
 function alerts(list){const badge=$('#badge');badge.hidden=!list.length;badge.textContent=list.length;
@@ -300,7 +322,7 @@ function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let
       box.style.setProperty('--full',tint);box.append(el('div','over',over),el('div','what',what));if(kind[0]!=='rem')box.append(el('div','count'));box.append(el('div','line',line),acts)}}
   const c=box.querySelector('.count');if(c)c.textContent=kind[0]==='meet'?clockLeft(Math.round(m.starts-Date.now()/1000)):n.until?clockLeft(Math.round(n.until-Date.now()/1000)):'02:00';
   today(s.today||[],s.todayMore)}
-function macs(list){(list||[]).forEach((m,i)=>{const b=$('#mac'+(i+1));b.classList.toggle('on',!!m.on);b.querySelector('.st').textContent=[m.state,((m.lines||[])[0]||'').replace(' from the wall','')].filter(Boolean).join(' · ');b.querySelector('.ln').textContent=(m.lines||[]).join(' · ')})}
+function macs(list){(list||[]).forEach((m,i)=>{const b=$('#mac'+(i+1));b.classList.toggle('on',!!m.on);b.querySelector('.st').textContent=m.state;b.querySelector('.ln').textContent=(m.lines||[]).map(t=>t.replace(' from the wall','')).join(' · ')})}
 function sky(w,day){$('#weather').hidden=!w;if(!w)return;const c=w.code,n=c===0?(day?'sun':'moon'):c<=3?'cloud':c<=48?'mist':c>=95?'cloud-storm':c>=71&&c<=77||c===85||c===86?'cloud-snow':'cloud-rain';
   $('#skyIcon').className='ti ti-'+n;$('#temp').textContent=w.temp+'°';$('#sky').textContent=w.city+' · '+w.high+'° / '+w.low+'°';$('#hl').textContent='';$('#hl').append('High '+w.high+'°',el('br'),'Low '+w.low+'°')}
 function reminders(r){const items=r.items||[],box=$('#list');
