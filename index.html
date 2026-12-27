@@ -108,6 +108,10 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 .day .check{border-color:#6654ED}.day .item.done .check{border-color:#46D39A}
 .day #ask{background:rgba(243,242,248,.95)}.day #ask button{background:rgba(45,35,90,.10)}.day #ask #yes{background:#6654ED;color:#fff}
 .day #wait{background:#F3F2F8;color:#565166}.day #call{color:#fff}
+#micBox{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}#micBox[hidden]{display:none}#call #mic{width:150px;height:150px;border-radius:50%;margin:0;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;color:#8E1F24}#call #mic i{font-size:68px}#call #mic.off{background:rgba(0,0,0,.35);color:#fff;border:3px solid #fff}#micText{font-size:20px}
+#call.m>i{display:none}#call.m .big{font-size:56px}
+#dayRows .join{margin-left:auto;display:flex;align-items:center;gap:8px;border-radius:99px;padding:11px 22px;font-size:16px;font-weight:600;background:#22A565;color:#fff}
+#full .acts button.join,#full .acts button.main.join{background:#22A565;color:#fff}
 /* Home: two Macs with their own Lock, scenes, and two slim rows. */
 #home{padding:18px 28px 88px;gap:10px}
 #home .top{height:86px;align-items:center}.clock{font-size:62px}.date{font-size:14px;margin-top:5px}
@@ -275,7 +279,7 @@ touch-controls{display:none!important}
   <div class="row"><button class="tile" data-do="tv" data-n="back"><i class="ti ti-arrow-back-up"></i>Back</button><button class="tile" data-do="tv" data-n="home"><i class="ti ti-home"></i>TV home</button><button class="tile" data-do="tv" data-n="play"><i class="ti ti-player-play"></i>Play / pause</button><button class="tile" data-do="tv" data-n="source"><i class="ti ti-arrows-exchange"></i>Source</button></div>
   <div class="row pad"><button class="tile" data-do="tv" data-n="left" aria-label="left"><i class="ti ti-chevron-left"></i></button><button class="tile" data-do="tv" data-n="uparrow" aria-label="uparrow"><i class="ti ti-chevron-up"></i></button><button class="tile" data-do="tv" data-n="ok" aria-label="ok"><i class="ti ti-point"></i></button><button class="tile" data-do="tv" data-n="downarrow" aria-label="downarrow"><i class="ti ti-chevron-down"></i></button><button class="tile" data-do="tv" data-n="right" aria-label="right"><i class="ti ti-chevron-right"></i></button></div>
 </section>
-<section class="screen" id="call"><i class="ti ti-video"></i><div class="big">In a call</div><p id="callFor">Please don't disturb</p><button id="hide">Show controls</button></section>
+<section class="screen" id="call"><i class="ti ti-video"></i><div class="big">In a call</div><p id="callFor">Please don't disturb</p><div id="micBox" hidden><button id="mic" aria-label="Mute or unmute"><i class="ti ti-microphone"></i></button><span id="micText"></span></div><button id="hide">Show controls</button></section>
 <nav><div><button class="sel" data-s="home"><i class="ti ti-layout-grid"></i>Home</button><button data-s="desk"><i class="ti ti-adjustments"></i>Desk</button><button data-s="reminders"><i class="ti ti-checklist"></i>Reminders</button><button data-s="music"><i class="ti ti-music"></i>Music</button><button data-s="tv"><i class="ti ti-device-tv"></i>TV</button></div></nav>
 <div id="full"></div>
 <div id="toast" role="button"><i class="ti ti-bell" id="toastIcon"></i><span class="g"><b id="toastTitle"></b><span id="toastSub"></span></span></div>
@@ -344,6 +348,7 @@ function today(list,more){$('#dayMore').textContent=more?more+' more':'';
   const look={card:['credit-card','#D9731A'],meeting:['video','#6654ED'],reminder:['bell','#B8860B']};
   rows.forEach(x=>{const row=el('div','entry'),what=el('span','what'),text=el('span','g'),l=look[x.kind];what.style.background=l[1];what.append(icon(l[0]));text.append(el('b',null,x.title),el('span',x.late?'late':null,x.sub));row.append(what,text);
     if(x.kind==='card'&&x.payable){const b=el('button','paid','Paid');b.dataset.do='paid';b.dataset.id=x.id;b.dataset.ask='Mark '+x.title+' as paid?';row.append(b)}
+    if(x.join){const b=el('button','join');b.append(icon('video'),document.createTextNode('Join'));b.dataset.do='join';b.dataset.id=x.join;row.append(b)}
     if(x.kind==='reminder')row.onclick=()=>{go('reminders');send({do:'screen',n:'reminders'})};box.append(row)})}
 const clockLeft=sec=>{sec=Math.max(0,sec);return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
 function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let kind=null;
@@ -353,7 +358,7 @@ function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let
     if(kind){const acts=el('div','acts'),button=(ic,text,tap,main)=>{const b=el('button',main?'main':'');b.append(icon(ic),document.createTextNode(text));b.dataset.do=tap[0];if(tap[1]!=null)b.dataset.id=tap[1];acts.append(b);return b};
       let over,what,line='',tint='rgba(102,84,237,.55)';
       if(kind[0]==='rem'){over='Reminder';what=p.title;line=p.sub;tint='rgba(217,149,26,.45)';button('check','Done',['popDone',p.id],1);if(!p.repeats)button('clock','In 1 hour',['popLater',p.id]);button('x','Dismiss',['popClose',p.id])}
-      if(kind[0]==='meet'){over='Next meeting';what=m.title;line='Starts '+m.time;const work=(s.scenes||[]).find(x=>x.id===0);if(work){const b=button('bulb','Set the '+work.name+' scene',['scene'],1);b.dataset.n=work.id;b.addEventListener('click',()=>send({do:'fullDone',n:m.id}))}button('x','Dismiss',['fullDone',m.id])}
+      if(kind[0]==='meet'){over='Next meeting';what=m.title;line='Starts '+m.time;if(m.join){const j=button('video','Join on '+s.joinOn,['join',m.join],1);j.classList.add('join');j.addEventListener('click',()=>send({do:'fullDone',n:m.id}))}const work=(s.scenes||[]).find(x=>x.id===0);if(work){const b=button('bulb','Set the '+work.name+' scene',['scene'],!m.join);b.dataset.n=work.id;b.addEventListener('click',()=>send({do:'fullDone',n:m.id}))}button('x','Dismiss',['fullDone',m.id])}
       if(kind[0]==='nudge'){tint='rgba(34,181,122,.45)';if(n.until){over='Break';what='Stretch your legs and drink some water';button('x','End the break',['breakSkip'])}
         else{over='You have been at the desk for '+(n.minutes>=60?Math.floor(n.minutes/60)+(n.minutes<120?' hour':' hours'):n.minutes+' minutes');what='Stand up and drink some water';line='Skipped during calls and Focus';button('player-play','Start a 2 minute break',['breakStart'],1);button('clock','In 10 minutes',['breakSnooze']);button('x','Skip',['breakSkip'])}}
       box.style.setProperty('--full',tint);box.append(el('div','over',over),el('div','what',what));if(kind[0]!=='rem')box.append(el('div','count'));box.append(el('div','line',line),acts)}}
@@ -391,6 +396,7 @@ function show(s){
   $('#lightText').textContent=s.lightHere===false?'Light not connected':l.on?l.level+'%':'Off';
   if(quiet){level($('#level'),l.level||1);all('.sw').forEach((b,i)=>b.classList.toggle('sel',Math.abs(COLORS[i][1]-l.hue)<.02&&Math.abs(COLORS[i][2]-l.sat)<.05))}
   $('#stop').hidden=!s.focus;all('[data-focus]').forEach(b=>b.hidden=!!s.focus);focusText=s.focus||'';
+  const mc=s.mic;$('#micBox').hidden=!mc;$('#call').classList.toggle('m',!!mc);if(mc){$('#mic').classList.toggle('off',mc.muted);$('#mic i').className='ti ti-microphone'+(mc.muted?'-off':'');$('#micText').textContent=mc.muted?'Muted · tap to unmute':'Mic is on · tap to mute'}
   reminders(s.reminders||{on:false,items:[]});alerts(s.alerts||[]);
   const m=s.music||{};seg('musicMac',m.mac);$('#song').textContent=m.title||'Nothing playing';$('#artist').textContent=m.title?[m.artist,m.app].filter(Boolean).join(' · '):'Play and pause still work';
   $('#playIcon').className='ti ti-player-'+(m.playing?'pause':'play');
@@ -417,6 +423,7 @@ $('#only').onclick=()=>{pending=null;$('#ask').style.display='none';dark(true)};
 $('#theme').onclick=()=>send({do:'theme',n:{auto:'light',light:'dark',dark:'auto'}[theme]});
 $('#power').onclick=()=>send({do:'light',n:(st.light&&st.light.on)?0:1});
 $('#purifier').onclick=()=>send({do:'purifier',n:st.air&&st.air.on?0:1});
+$('#mic').onclick=()=>send({do:'mic',n:st.mic&&st.mic.muted?0:1});
 $('#kbLight').onclick=()=>send({do:'kbLight',n:st.kbLight?0:1});
 $('#toast').onclick=()=>{$('#toast').style.display='none';go('alerts')};
 $('#hide').onclick=()=>go('home');
