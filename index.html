@@ -195,6 +195,10 @@ touch-controls{display:none!important}
 #hub.glass:not(.day) #sky{background:linear-gradient(180deg,rgba(48,104,200,.4),rgba(70,130,215,.28))}
 
 #hub.th #mic{border-radius:50%}#hub.glass #ring{background:#0057B8}#hub.dial #ring{background:#0E6B4D}#hub.horizon #ring{background:#1F5148}#hub.glass #ringStop{color:#0057B8!important}#hub.dial #ringStop{color:#0E6B4D!important}#hub.horizon #ringStop{color:#1F5148!important}#hub.glass:not(.day) #screens .sl{background:linear-gradient(0deg,#2E67BE var(--v),var(--card) var(--v))}#hub.th #ring{--soft:rgba(0,0,0,.24)}#face{display:none}#hub.dial #face{display:block}#hub.glass #screens .sl{touch-action:none}#hub.glass #screens input{pointer-events:none}
+/* ---- While the Mac mini sleeps */
+.nz{display:none!important}#np.zz>*:not(.nz){display:none!important}#np.zz>.cov.nz{display:flex!important}#np.zz>.g.nz{display:block!important}#np.zz>.wk{display:flex!important;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:99px;background:var(--a,#6654ED);color:var(--at,#fff);font-size:17px;font-weight:600;flex:none}#np.zz .wk i{font-size:20px}
+#hub.dial #np.zz>.cov.nz{display:none!important}#hub.dial #np.zz>.wk{border-radius:12px;padding:0 16px}#hub.horizon #np.zz>.wk{width:100%;height:56px;grid-column:1/-1;font-size:18px}#np.zz.busy .wk{background:var(--soft);color:var(--t)}#mac1.zz svg{opacity:.55}.old{font-size:14px;font-weight:400;color:var(--t2);margin-left:8px;letter-spacing:0}
+@keyframes sp{to{transform:rotate(1turn)}}.busy .ti-loader-2{animation:sp 1s linear infinite}#hub.dial.napping #reminders h1{display:block;font-size:0}#waitWake{margin-top:20px;height:64px;padding:0 32px;font-size:20px}
 </style>
 <div id="hub">
 <section class="s show" id="home">
@@ -204,11 +208,11 @@ touch-controls{display:none!important}
   <div class="r" style="gap:2px"><button class="rnd" data-sheet="timer"><span class="k" id="timerK"><i class="ti ti-hourglass"></i></span>Timer</button><button class="rnd" data-ask="Going to bed?" data-yes="Sleep Macs and this screen" data-night="1" data-do="sleep"><span class="k"><i class="ti ti-zzz"></i></span>Sleep</button><button class="rnd" id="theme"><span class="k"><i class="ti ti-sun-moon" id="themeIcon"></i></span><span id="themeText">Auto</span></button><button class="rnd" data-go="alerts"><span class="k"><i class="ti ti-bell"></i></span>Alerts<span class="badge" id="badge" hidden></span></button></div></div>
  <div style="display:grid;grid-template-columns:460px minmax(0,1fr);gap:12px;flex:1;min-height:0">
   <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
-   <div class="mac" role="button" id="mac1" data-do="monitor" data-n="1"><svg class="art" width="150" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg> <svg width="44" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="g"><span class="b">Mac mini</span><span class="n" style="display:block"></span><span class="net"></span></span><button class="k" id="lock1" aria-label="Lock Mac mini" data-do="lockMac" data-n="1" data-ask="Lock the Mac mini?" data-yes="Lock"><i class="ti ti-lock"></i></button></div>
-   <div class="mac" role="button" id="mac2" data-do="monitor" data-n="2"><svg class="art" width="112" viewBox="0 0 40 25" style="right:74px;bottom:-8px"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg> <svg width="42" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><span class="g"><span class="b">MacBook</span><span class="n" style="display:block"></span><span class="net"></span></span><button class="k" id="lock2" aria-label="Lock MacBook" data-do="lockMac" data-n="2" data-ask="Lock the MacBook?" data-yes="Lock"><i class="ti ti-lock"></i></button></div>
+   <div class="mac" role="button" id="mac1" data-do="monitor" data-n="1"><svg class="art" width="150" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg> <svg width="44" viewBox="0 0 40 22"><path fill="currentColor" fill-rule="evenodd" d="M6 3h28a5 5 0 0 1 5 5v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a5 5 0 0 1 5-5zM7 12h2v3H7zM12 12h2v3h-2zM29 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg><span class="g"><span class="b">Mac mini</span><span class="n" style="display:block"></span><span class="net"></span></span><button class="k" id="lock1" aria-label="Lock Mac mini" data-do="lockMac" data-n="1" data-ask="Lock the Mac mini?" data-yes="Lock"><i class="ti ti-lock"></i></button><button class="k" id="wake1" aria-label="Wake Mac mini" data-do="wake" data-n="1" hidden><i class="ti ti-power"></i></button></div>
+   <div class="mac" role="button" id="mac2" data-do="monitor" data-n="2"><svg class="art" width="112" viewBox="0 0 40 25" style="right:74px;bottom:-8px"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg> <svg width="42" viewBox="0 0 40 25"><path fill="none" stroke="currentColor" stroke-width="3" d="M8 3h24v16H8z"/><path fill="currentColor" d="M1 20h38v1.5a2.5 2.5 0 0 1-2.5 2.5h-33A2.5 2.5 0 0 1 1 21.5z"/></svg><span class="g"><span class="b">MacBook</span><span class="n" style="display:block"></span><span class="net"></span></span><button class="k" id="lock2" aria-label="Lock MacBook" data-do="lockMac" data-n="2" data-ask="Lock the MacBook?" data-yes="Lock"><i class="ti ti-lock"></i></button><button class="k" id="wake2" aria-label="Wake MacBook" data-do="wake" data-n="2" hidden><i class="ti ti-power"></i></button></div>
    <div id="scenes"></div>
-   <div class="c r np" id="np"><span class="cov" data-go="music"></span><span class="g" data-go="music"><span class="b" style="font-size:16px" id="npTitle"></span><span class="n" style="display:block" id="npSub"></span></span><button class="k on" data-do="music" data-n="toggle" aria-label="Play or pause"><i class="ti"></i></button><button class="k" data-do="music" data-n="next" aria-label="Next"><i class="ti ti-player-skip-forward"></i></button><s class="pg"></s></div></div>
-  <div class="c" id="day" style="padding:14px 18px 0;overflow:hidden"><div class="r sp"><h2>Your day</h2><button class="n" data-go="reminders" id="dayMore" style="height:48px;margin:-12px 0;padding:0 0 0 24px;min-width:90px;text-align:right"></button></div>
+   <div class="c r np" id="np"><span class="cov" data-go="music"></span><span class="g" data-go="music"><span class="b" style="font-size:16px" id="npTitle"></span><span class="n" style="display:block" id="npSub"></span></span><button class="k on" data-do="music" data-n="toggle" aria-label="Play or pause"><i class="ti"></i></button><button class="k" data-do="music" data-n="next" aria-label="Next"><i class="ti ti-player-skip-forward"></i></button><s class="pg"></s><span class="cov nz" style="background:linear-gradient(150deg,#8676FF,#4B37D6)"><i class="ti ti-moon"></i></span><span class="g nz"><span class="b" style="font-size:16px" id="napTitle"></span><span class="n" style="display:block" id="napSub"></span></span><button class="wk nz" id="napGo" data-do="wake" data-n="1">Wake</button></div></div>
+  <div class="c" id="day" style="padding:14px 18px 0;overflow:hidden"><div class="r sp"><h2>Your day<span class="old" id="oldDay"></span></h2><button class="n" data-go="reminders" id="dayMore" style="height:48px;margin:-12px 0;padding:0 0 0 24px;min-width:90px;text-align:right"></button></div>
    <div id="callStrip" hidden><span class="g"><b style="font-size:18px">In a call</b><span class="n" id="stripText" style="display:block"></span></span><button class="k" id="stripMic" aria-label="Mute or unmute"><i class="ti ti-microphone"></i></button><button class="p" data-go="call">Back to call</button></div>
    <div class="tm" id="tm" hidden><i class="ti ti-hourglass" style="font-size:24px"></i><b class="g" id="left"></b><button class="p" id="plus1">+1 min</button><button class="p" id="tmStop">Stop</button></div>
    <div class="tm" id="fm" hidden><i class="ti ti-target" style="font-size:24px"></i><b class="g" id="focusText" style="font-size:20px"></b><button class="p" data-do="focusStop">Stop</button></div>
@@ -224,7 +228,7 @@ touch-controls{display:none!important}
  <div class="c r" style="height:100px;flex:none;gap:16px"><button class="k" id="power" aria-label="Light strip on or off"><i class="ti ti-power"></i></button><span style="width:104px"><b>Light strip</b><span class="n wrap" style="display:block" id="lightText"></span></span><div class="sl g" id="levelBox" style="--f:rgb(var(--glow))"><input type="range" id="level" min="1" max="100" aria-label="Light brightness"></div><span class="r" id="sws" style="gap:9px"></span></div>
 </section>
 <section class="s" id="health"><div class="hd"><h1>Desk</h1><div class="seg" style="width:300px"><button data-go="desk">Controls</button><button class="on">Health</button></div></div><div class="c cmp" id="cmp"></div></section>
-<section class="s" id="reminders"><div class="hd" style="gap:20px"><h1>Reminders</h1><div class="r" id="chips"></div></div><div class="list" id="rl"></div></section>
+<section class="s" id="reminders"><div class="hd" style="gap:20px"><h1 class="g">Reminders<span class="old" id="oldRem"></span></h1><div class="r" id="chips"></div></div><div class="list" id="rl"></div></section>
 <section class="s" id="alerts"><div class="hd"><div class="r"><button class="k" data-go="home" aria-label="Back"><i class="ti ti-chevron-left"></i></button><h1>Alerts</h1></div><button class="p" data-do="closeAll" id="clearAll">Clear all</button></div><div class="list" id="al"></div></section>
 <section class="s" id="music"><div class="hd"><h1>Music</h1><div class="r"><span class="n">Show what plays on</span><div class="seg" id="musicMac" style="width:260px"><button data-do="musicMac" data-n="1">Mac mini</button><button data-do="musicMac" data-n="2">MacBook</button></div></div></div>
  <div class="c r" style="flex:1;gap:26px;padding:20px 26px 20px 20px;min-height:0"><div class="cov" id="bigCov" style="width:206px;height:206px;border-radius:20px;background:linear-gradient(150deg,#8676FF,#4B37D6);display:flex;align-items:center;justify-content:center;color:#fff;flex:none;font-size:86px"></div><div class="g" style="display:flex;flex-direction:column;gap:16px"><div><span style="color:var(--ink);font-weight:600;font-size:15px" id="muApp"></span><span class="b" style="font-size:27px" id="song"></span><span class="n" style="display:block;font-size:17px" id="artist"></span></div><div id="prog"><div class="mt" style="margin:0"><s style="background:#6654ED"></s></div><div class="r sp n" style="margin-top:6px"><span id="pos"></span><span id="len"></span></div></div><div class="r" style="justify-content:center;gap:18px"><button class="k" style="width:64px;height:64px" data-do="music" data-n="previous" aria-label="Previous"><i class="ti ti-player-skip-back"></i></button><button class="k on" style="width:76px;height:76px;font-size:32px" data-do="music" data-n="toggle" aria-label="Play or pause"><i class="ti" id="playIcon"></i></button><button class="k" style="width:64px;height:64px" data-do="music" data-n="next" aria-label="Next"><i class="ti ti-player-skip-forward"></i></button></div></div></div>
@@ -247,8 +251,7 @@ touch-controls{display:none!important}
 <div id="said"><i></i><span></span></div>
 <section class="sheet mid" id="ask"><b id="question"></b><div class="r"><button class="p" id="no">Cancel</button><button class="p" id="only" hidden>This screen only</button><button class="p on" id="yes">Yes</button></div></section>
 <section class="sheet mid" id="night" role="button" aria-label="Tap to wake"><b id="nightClock"></b><span>Tap to wake</span></section>
-<section class="sheet mid" id="wait">Waiting for your Mac mini…<br>If it is asleep, wake it from your iPhone.</section>
-<section class="sheet mid" id="rest"><b style="font-size:200px;font-weight:200;letter-spacing:-8px;line-height:1" id="restClock"></b><span style="font-size:24px" id="restDate"></span><span class="n" style="position:absolute;bottom:34px;font-size:16px" id="restNote"></span></section>
+<section class="sheet mid" id="wait">Waiting for your Mac mini…<br>If it is asleep, wake it here or from your iPhone.<button class="p on" id="waitWake" hidden>Wake Mac mini</button></section>
 <section class="sheet mid" id="ring"><i class="ti ti-bell-ringing" style="font-size:84px"></i><b style="font-size:54px">Time is up</b><span style="font-size:20px" id="ringFor"></span><div class="r" style="margin-top:18px"><button class="p" id="plus5" style="height:72px;padding:0 44px;font-size:20px">+5 min</button><button class="p" id="ringStop" style="height:72px;padding:0 60px;font-size:20px;background:#fff;color:#4B37D6">Stop</button></div></section>
 </div>
 <script>
@@ -257,7 +260,8 @@ const NS='urn:x-cast:local.deskbar',$=s=>document.querySelector(s),all=s=>[...do
 const COLORS=[['White',0,0,'#fff'],['Warm',.085,.52,'#FFC27A'],['Amber',.09,1,'#FF8A00'],['Red',0,1,'#FF3B45'],['Green',.4,1,'#35D07F'],['Blue',.6,1,'#2F8CFF'],['Purple',.73,.75,'#9B6BFF']];
 const ICONS={0:'briefcase',1:'moon-stars',2:'home'},LOOKS={0:'linear-gradient(150deg,#6654ED,#4B37D6)',1:'linear-gradient(150deg,#4A5885,#1E2440)',2:'linear-gradient(150deg,#A85418,#7A340D)'};
 let st={},ctx=null,sender=null,heard=0,held=0,seq=0,theme='auto',pending=null,night=false,callSince=0,restAt=0,lastKind='',screen='home';
-function send(m){if(ctx&&sender)ctx.sendCustomMessage(NS,sender,m);else{(window.sent=window.sent||[]).push(m);console.log('would send',JSON.stringify(m))}}
+function send(m){if(nap)napTap(m);else post(m)}
+function post(m){if(ctx&&sender)ctx.sendCustomMessage(NS,sender,m);else{(window.sent=window.sent||[]).push(m);console.log('would send',JSON.stringify(m))}}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const icon=(n,cls)=>el('i','ti ti-'+n+(cls?' '+cls:''));
 // Rebuilds a box only when what it shows has changed, so a finger on it is not disturbed. All text goes in as text, never as HTML.
@@ -292,7 +296,7 @@ function air(a){$('#airTap').hidden=!a;if(!a){if($('#air').classList.contains('s
   const s=$('#airAuto');s.textContent=a.auto?'On':'Off';s.classList.toggle('on',!!a.auto)}
 
 // ---- Your day
-function today(){const s=st,box=$('#dayRows'),timers=(!$('#tm').hidden?1:0)+(!$('#fm').hidden?1:0)+(s.call?1:0);
+function today(){const s=vw,box=$('#dayRows'),timers=(!$('#tm').hidden?1:0)+(!$('#fm').hidden?1:0)+(s.call?1:0);
   const list=s.today||[],tom=s.tomorrow,room=Math.max(1,(timers===0?5:timers===1?4:timers===2?3:2)-(tom?1:0)-(skin==='horizon'?1:0)),shown=list.slice(0,room),more=list.length-shown.length+(s.todayMore||0);
   $('#dayMore').textContent=more?more+' more ›':'';$('#dayMore').hidden=!more;
   const rows=shown.map(x=>{const left=x.starts?Math.ceil((x.starts*1000-Date.now())/60000):0,h=Math.floor(left/60),m=left%60;return Object.assign({},x,{count:left>0?'in '+(h?h+' h'+(m?' '+m+' min':''):m+' min'):'',near:left<=15})});
@@ -310,7 +314,7 @@ const playIcon=m=>{const id=((m.id||'')+' '+(m.app||'')).toLowerCase(),f=APPICON
 const covers={};let coverAsked={};
 const clock=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 function where(m){if(!m.length||m.position==null)return null;return Math.min(m.length,m.playing&&m.at?m.position+Date.now()/1000-m.at:m.position)}
-function music(quiet){const m=st.music||{},sp=st.speaker||{},name=m.title||'Nothing playing',src=m.cover&&covers[m.cover];
+function music(quiet){const m=vw.music||{},sp=vw.speaker||{},name=m.title||'Nothing playing',src=m.cover&&covers[m.cover];
   if(m.cover&&!src&&!(Date.now()-coverAsked[m.cover]<8000)){coverAsked[m.cover]=Date.now();send({do:'cover',n:m.cover})}
   seg('musicMac',m.mac);$('#npTitle').textContent=name;$('#song').textContent=name;const mac=m.mac===2?'MacBook':'Mac mini';
   $('#npSub').textContent=m.title?[m.artist||(m.hidden?'':m.app),mac].filter(Boolean).join(' · '):mac+' · '+'play something to see it here';
@@ -320,7 +324,7 @@ function music(quiet){const m=st.music||{},sp=st.speaker||{},name=m.title||'Noth
   $('#hear').hidden=$('#speaker').hidden=!sp.can;seg('speaker',sp.on?1:0);$('#spk').textContent=sp.note||(sp.on?'A little behind the picture':'Best for video');
   // The slider belongs to whatever is making the sound.
   const v=sp.on&&m.mac!==2?sp.volume:m.volume,fixed=v==null;$('#vol').disabled=fixed;$('#volBox').classList.toggle('off',fixed);if(quiet)level($('#volBox'),fixed?0:v);$('#pct').textContent=fixed?'Fixed':$('#vol').value+'%'}
-function progress(){const m=st.music||{},w=where(m);if(w==null)return;const pc=(w/m.length*100).toFixed(1)+'%';$('#np .pg').style.width=pc;$('#prog s').style.width=pc;$('#pos').textContent=clock(w);$('#len').textContent=clock(m.length)}
+function progress(){const m=vw.music||{},w=where(m);if(w==null)return;const pc=(w/m.length*100).toFixed(1)+'%';$('#np .pg').style.width=pc;$('#prog s').style.width=pc;$('#pos').textContent=clock(w);$('#len').textContent=clock(m.length)}
 
 // ---- Desk and Health
 function desk(quiet){const s=st,l=s.light||{},box=$('#screens');seg('monitor',s.monitor);seg('keyboard',s.keyboard);seg('mouse',s.mousePlace);$('#mouse').hidden=!s.mouseMoves;$('#mouseName').textContent=s.mouseName||'Mouse';
@@ -333,7 +337,7 @@ function desk(quiet){const s=st,l=s.light||{},box=$('#screens');seg('monitor',s.
 const MINI=$('#mac1 svg:not(.art)'),BOOK=$('#mac2 svg:not(.art)');
 const rate=v=>v==null?'–':v<10?String(v):String(Math.round(v));
 function health(list){list=list||[];const warn=list.flatMap(m=>m.warn||[]);
-  fill($('#cmp'),list,b=>{const top=el('div'),ok=el('span','ok'+(warn.length?' warn':''));ok.append(icon(warn.length?'alert-triangle':'circle-check'),warn.length?'Needs a look':list.every(m=>m.known)?'All good':'Mac mini is good');ok.firstChild.style.fontSize='20px';top.append(ok);b.append(top);
+  fill($('#cmp'),list,b=>{const top=el('div'),ok=el('span','ok'+(warn.length?' warn':''));ok.append(icon(warn.length?'alert-triangle':'circle-check'),warn.length?'Needs a look':list.every(m=>m.known)?'All good':(list[0]||{}).known?'Mac mini is good':'No reading');ok.firstChild.style.fontSize='20px';top.append(ok);b.append(top);
     list.forEach(m=>{const h=el('div'),t=el('h2',null,m.name);h.append((m.slot===1?MINI:BOOK).cloneNode(true),t);b.append(h)});
     const row=(ic,name,make)=>{const l=el('div','lab');l.append(icon(ic),name);b.append(l);list.forEach(m=>{const d=el('div');if(!m.known){if(ic==='cpu')d.append(el('span','gone',m.note||'Not linked'));}else make(m,d);b.append(d)})};
     const bar=(d,text,p,mid,bad,w)=>{if(p==null){d.append(el('span','gone','Needs the new Desk Bar'));return}const t=el('div','mt'),s=el('s');s.style.width=Math.min(100,Math.max(2,p))+'%';s.style.background=p>=bad||w?'#D6453B':p>=mid?'var(--mid)':'var(--ok)';t.append(s);d.append(el('b',w?'warn':null,text),t)};
@@ -424,7 +428,7 @@ function timers(){const left=timer?Math.ceil((timer.end-Date.now())/1000):0;if(t
   if(ringing&&Date.now()-ringing<300000&&Date.now()-rang>1900){rang=Date.now();notes([[988,0,.35],[784,.3,.35],[988,.6,.35],[784,.9,.5]],.45)}}
 
 // ---- Full-screen notices
-function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let kind=null;if(!s.call){if(p)kind=['rem',p.id];else if(m&&m.full&&m.starts*1000>Date.now())kind=['meet',m.id];else if(n)kind=['nudge',n.until?'run':'ask']}
+function overlay(){const s=vw,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let kind=null;if(!s.call){if(p)kind=['rem',p.id];else if(m&&m.full&&m.starts*1000>Date.now())kind=['meet',m.id];else if(n)kind=['nudge',n.until?'run':'ask']}
   const key=JSON.stringify(kind);if(key!==lastKind){if(kind&&s.chimes&&(kind[0]==='rem'&&s.chimes.reminder||kind[0]==='meet'&&s.chimes.meeting))chime();lastKind=key;box.textContent='';box.classList.toggle('show',!!kind);
     if(kind){const acts=el('div','r'),button=(ic,text,name,id,cls)=>{const b=el('button','p '+(cls||''));b.append(icon(ic),text);act(b,name,id);acts.append(b);return b};acts.style.marginTop='16px';
       let over,what,line='',tint='rgba(102,84,237,.55)';
@@ -434,9 +438,59 @@ function overlay(){const s=st,box=$('#full'),p=s.popup,m=s.meeting,n=s.nudge;let
         else{over='You have been at the desk for '+(n.minutes>=60?Math.floor(n.minutes/60)+(n.minutes<120?' hour':' hours'):n.minutes+' minutes');what='Stand up and drink some water';line='Skipped during calls and Focus';button('player-play','Start a 2 minute break','breakStart',null,'on');button('clock','In 10 minutes','breakSnooze');button('x','Skip','breakSkip')}}
       box.style.setProperty('--full',tint);box.append(el('div','over',over),el('div','what',what));if(kind[0]!=='rem')box.append(el('div','count'));box.append(el('div','line',line),acts)}}
   const c=box.querySelector('.count');if(c&&kind)c.textContent=kind[0]==='meet'?clock(Math.round(m.starts-Date.now()/1000)).padStart(5,'0'):n.until?clock(Math.round(n.until-Date.now()/1000)).padStart(5,'0'):'02:00'}
-function call(){const s=st,m=s.mic,min=callSince?Math.floor((Date.now()-callSince)/60000):0;$('#callStrip').hidden=!s.call;if(!s.call)return;
+function call(){const s=vw,m=s.mic,min=callSince?Math.floor((Date.now()-callSince)/60000):0;$('#callStrip').hidden=!s.call;if(!s.call)return;
   $('#stripText').textContent=[min?min+' min':'',m?(m.muted?'mic is muted':'mic is on'):''].filter(Boolean).join(' · ')||"Please don't disturb";$('#stripMic').hidden=!m;$('#micBox').hidden=!m;$('#callHead').hidden=!!m;$('#callFor').textContent="Please don't disturb"+(min?' · '+min+' min':'');
   if(m){const i='ti ti-microphone'+(m.muted?'-off':'');$('#stripMic i').className=i;$('#mic i').className=i;$('#mic').classList.toggle('off',m.muted);$('#micText').textContent=m.muted?'Muted · tap to unmute':'Mic is on · tap to mute'}}
+
+// ---- While the Mac mini sleeps
+// The page stays as it is and shows the last it knew, with its time. A tap knocks on the mini, waits for its answer and then does it.
+let nap='',vw={},stateAt=0,seenBook=0,queue=[],loud=false,wakeAt=0,openTill=0,askedAt=0,later=null,skyAt=0,turnKnock=0,door=null;
+try{door=JSON.parse(localStorage.getItem('door'))}catch(e){}
+// These work with the mini's screen off. The rest needs it on. Some mean nothing while it sleeps.
+const QUIET=['tv','air','airAuto','purifier','light','level','color','remind','remindLater','remindList','paid','close','closeAll','leave'],NOTHING=['screen','cover','pictures','soundAs','sleep','lockMac','musicMac','toastDone','fullDone','popClose','breakSkip'];
+const LATEST=['level','color','bright','volume','hubVolume'];
+const NAMED={air:'air purifier',airAuto:'air purifier',purifier:'air purifier',light:'light strip',level:'light strip',color:'light strip',remind:'reminder',remindLater:'reminder',remindList:'reminders',paid:'Paid',close:'alerts',closeAll:'alerts',leave:'Leave desk',monitor:'switch the screen',keyboard:'move the keyboard',mouse:'move the mouse',bright:'brightness',kbLight:'keyboard light',kbStep:'keyboard light',music:'music',volume:'volume',hubVolume:'volume',speaker:'sound',join:'join the meeting',focus:'Focus'};
+function nameOf(m){if(m.do==='wake')return 'the MacBook';if(m.do==='tv'){const b=$('#tv [data-n="'+m.n+'"]');return b&&(b.getAttribute('aria-label')||b.textContent.trim())||'TV'}
+  if(m.do==='scene')return ((st.scenes||[]).find(x=>x.id===m.n)||{}).name||'scene';if(m.do==='button')return ((st.buttons||[]).find(x=>x.i===m.n)||{}).name||'button';return NAMED[m.do]||'your tap'}
+const hm=t=>{const d=new Date(t),s=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+' '+(d.getHours()<12?'AM':'PM');return d.toDateString()===new Date().toDateString()?s:d.toLocaleDateString('en-GB',{weekday:'short'})+' '+s};
+function sleepy(s){const m=s.macs||[],book=seenBook?'Seen at '+hm(seenBook):'Not linked, may be asleep',gone=(x,note)=>({slot:x.slot,name:x.name,known:false,note,warn:[]}),b=s.both||[];
+  return Object.assign({},s,{macs:m.length?[{state:nap==='waking'?'Waking up…':'Asleep'},{state:m[1]&&m[1].state==='Waking up…'?m[1].state:book}]:[],scene:-1,locks:[false,false],call:false,music:{mac:1,title:'',app:'',playing:false,volume:null},speaker:Object.assign({},s.speaker,{on:false,note:''}),
+    both:b.length?[gone(b[0],'Asleep'),gone(b[1],book)]:b,popup:null,meeting:null,nudge:null,toast:null})}
+function setNap(n){if(n===nap)return;if(!nap){skyAt=Date.now();player.stop()}nap=n;show(st)}
+function napWords(){const on=!!nap,old=stateAt?hm(stateAt):'';$('#np').classList.toggle('zz',on);$('#np').classList.toggle('busy',nap==='waking');$('#mac1').classList.toggle('zz',on);$('#hub').classList.toggle('napping',on);
+  $('#oldDay').textContent=on&&old?'from '+old:'';$('#oldRem').textContent=on&&old?'from '+old:'';$('#wake1').hidden=!on||nap==='waking';$('#wake2').hidden=on?nap==='waking'||(st.macs||[]).length<2:!(((st.macs||[])[1]||{}).canWake);if(!$('#wake2').hidden)$('#lock2').hidden=true;
+  if(!on)return;const lost=!restAt&&!st.asleep;$('#napTitle').textContent=nap==='waking'?'Waking the Mac mini':nap==='failed'?"It didn't wake":lost?'No answer':'Mac mini is asleep';$('#napSub').textContent=nap==='waking'?'A few seconds':nap==='failed'?'Press a key':old?'Since '+old:'';
+  $('#napGo').textContent='';$('#napGo').append(icon(nap==='waking'?'loader-2':'power'),nap==='waking'?'Waking':nap==='failed'?'Try again':'Wake');$('#airNote').textContent=old?'At '+old:'';$('#tvState').textContent='Mac mini is asleep';$('#artist').textContent='The Mac mini is asleep'}
+function napTap(m){
+  if(NOTHING.includes(m.do))return;
+  if(m.do==='theme'){later=m.n;show(st);return}
+  const quiet=QUIET.includes(m.do)||m.do==='wake'&&m.n===2;
+  // It is half awake already, from a tap a moment ago.
+  if(quiet&&Date.now()<openTill){openTill=Date.now()+15000;post(m);return}
+  if(!(m.do==='wake'&&m.n===1)){if(LATEST.includes(m.do))queue=queue.filter(x=>x.do!==m.do||x.n!==m.n&&m.do==='bright');if(queue.length<10)queue.push(m);say('Waking the Mac mini, then: '+nameOf(m))}
+  if(!quiet)loud=true;startWake()}
+function startWake(){if(nap==='waking')return;wakeAt=Date.now();askedAt=0;setNap('waking');knock()}
+function knock(){if(nap!=='waking')return;
+  if(Date.now()-wakeAt>45000){queue=[];loud=false;setNap('failed');say("The Mac mini didn't wake. Press a key on it.",false);return}
+  // Nobody answers this in words; the call itself is what wakes it.
+  if(door&&door.ip){const ports=door.ports||[],p=ports[turnKnock++%ports.length],c=new AbortController();setTimeout(()=>c.abort(),4000);if(p)(window.knocker||fetch)('https://'+door.ip+':'+p+'/',{mode:'no-cors',signal:c.signal}).catch(()=>{})}
+  post({do:'hello'});setTimeout(knock,2500)}
+function heardState(s){const now=Date.now();stateAt=now;if(s.knock){door=s.knock;try{localStorage.setItem('door',JSON.stringify(door))}catch(e){}}
+  if(((s.macs||[])[1]||{}).net)seenBook=now;
+  if(later){if(s.theme===later)later=null;else if(!s.asleep){post({do:'theme',n:later});later=null}}
+  if(s.asleep){const waking=nap==='waking';st=s;if(!nap){skyAt=now;player.stop();nap='asleep'}else if(nap==='failed')nap='asleep'
+    if(waking||queue.length){queue.filter(m=>QUIET.includes(m.do)||m.do==='wake').forEach(post);queue=queue.filter(m=>!QUIET.includes(m.do)&&m.do!=='wake');openTill=now+15000;
+      if(loud){if(now-askedAt>4000){askedAt=now;post({do:'wake',n:1})}}else nap='asleep'}}
+  else if(!(restAt&&now-restAt<3000)){restAt=0;if(nap){nap='';loud=false;const q=queue;queue=[];q.forEach(post)}}}
+// The page asks for the weather itself then, as the mini would.
+const SKYWORD=c=>c===0?'Clear':c<=2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c>=95?'Thunderstorm':c>=71&&c<=77||c===85||c===86?'Snow':'Rain';
+function ownSky(){const w=st.weather;if(!w||w.lat==null||Date.now()-skyAt<900000)return;skyAt=Date.now();
+  (window.skyFetch||fetch)('https://api.open-meteo.com/v1/forecast?latitude='+w.lat+'&longitude='+w.lon+'&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timeformat=unixtime&timezone=auto&forecast_days=5').then(r=>r.json()).then(j=>{if(!nap)return;
+    const d=j.daily,h=j.hourly,now=Date.now()/1000,min=t=>{const x=new Date(t*1000);return x.getHours()*60+x.getMinutes()},sun=t=>min(t)>=min(d.sunrise[0])&&min(t)<min(d.sunset[0]),r=Math.round;
+    st.weather=Object.assign({},w,{temp:r(j.current.temperature_2m),code:j.current.weather_code,text:SKYWORD(j.current.weather_code),high:r(d.temperature_2m_max[0]),low:r(d.temperature_2m_min[0]),
+      hours:h.time.map((t,i)=>({t,at:(new Date(t*1000).getHours()%12||12)+' '+(new Date(t*1000).getHours()<12?'AM':'PM'),temp:r(h.temperature_2m[i]),code:h.weather_code[i],sun:sun(t)})).filter(x=>x.t>now).slice(0,7),
+      days:d.time.map((t,i)=>({t,at:new Date(t*1000).toLocaleDateString('en-GB',{weekday:'long'}),high:r(d.temperature_2m_max[i]),low:r(d.temperature_2m_min[i]),code:d.weather_code[i],text:SKYWORD(d.weather_code[i])})).filter(x=>x.t>now).slice(0,4)});
+    st.sun=sun(now);if((st.theme||'auto')==='auto')st.day=st.sun;show(st)}).catch(()=>{})}
 
 // ---- Themes
 const LOOKNAMES=['glass','dial','horizon'];let skin='';
@@ -460,20 +514,23 @@ function tall(sl,i){let on=null;const set=e=>{const b=sl.getBoundingClientRect()
   sl.addEventListener('pointermove',e=>{if(e.pointerId===on)set(e)});
   ['pointerup','pointercancel'].forEach(n=>sl.addEventListener(n,e=>{if(e.pointerId!==on)return;on=null;i.dispatchEvent(new Event('change'))}))}
 
-function show(s){st=s;setLook(s.look);const quiet=Date.now()-held>1500;if(restAt&&Date.now()-restAt>3000)restAt=0;
+function show(s){st=s;if(later)st=s=Object.assign({},s,{theme:later,day:later==='auto'?!!s.sun:later==='light'});s=vw=nap?sleepy(s):s;setLook(s.look);const quiet=Date.now()-held>1500;
   if(s.screenSeq&&s.screenSeq!==seq){seq=s.screenSeq;if(!s.call)go(s.screen)}
   const h=$('#hub');h.classList.toggle('day',!!s.day);theme=s.theme||'auto';$('#themeText').textContent=theme[0].toUpperCase()+theme.slice(1);$('#themeIcon').className='ti ti-'+({light:'sun',dark:'moon'}[theme]||'sun-moon');
   macs(s.macs);(s.locks||[]).forEach((ok,i)=>$('#lock'+(i+1)).hidden=!ok);scenes(s.scenes||[],s.scene);sky(s.weather,s.sun==null?s.day:s.sun);air(s.air);desk(quiet);health(s.both);reminders(s.reminders||{on:false});alerts(s.alerts||[]);buttons(s.buttons);
   if(s.call)player.stop();music(quiet);$('#fm').hidden=!s.focus;$('#focusText').textContent=s.focus||'';
   const n=s.toast;$('#toast').style.display=n&&!s.call&&$('#toast').dataset.gone!==String(n.id)?'flex':'none';if(n){$('#toast').dataset.id=n.id;$('#toastIcon').className='ti ti-'+appIcon(n.app);$('#toastTitle').textContent=n.title||n.app;$('#toastSub').textContent=[n.title?n.app:'',n.text].filter(Boolean).join(' · ')}
   const t=s.tv||{};$('#tvName').textContent=t.name||'TV';$('#tvState').textContent=t.paired?(t.linked?'Connected':'Not connected yet'):'Pair it in Desk Bar settings';
+  napWords();
   if(s.call&&!callSince){callSince=Date.now()-(s.callFor||0)*1000;sheets(null);go('call')}if(!s.call&&callSince){callSince=0;$('#call').classList.remove('show')}
   tick()}
 function dark(on){$('#night').classList.toggle('show',on)}
-function tick(){const d=new Date(),t=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');['#clock','#nightClock','#restClock'].forEach(q=>$(q).textContent=t);
-  $('#date').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'});$('#restDate').textContent=[d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),st.weather?st.weather.temp+'°':''].filter(Boolean).join(' · ');
+function tick(){const d=new Date(),t=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');['#clock','#nightClock'].forEach(q=>$(q).textContent=t);
+  $('#date').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'});
   timers();call();today();face();overlay();progress();
-  if(ctx||window.pretendCast){const lost=heard&&Date.now()-heard>25000;$('#wait').classList.toggle('show',!heard);$('#rest').classList.toggle('show',!!heard&&(lost||!!restAt));$('#restNote').textContent=restAt?'Mac mini is asleep. Wake it from your iPhone or keyboard.':"Mac mini isn't answering. It may be asleep. Wake it from your iPhone or keyboard."}}
+  if(ctx||window.pretendCast){$('#wait').classList.toggle('show',!heard&&!stateAt);$('#waitWake').hidden=!(door&&Date.now()-opened>8000);if(nap==='waking'&&!heard)$('#waitWake').textContent='Waking…';else $('#waitWake').textContent=nap==='failed'?'Try again':'Wake Mac mini';
+    if(heard&&!nap&&(restAt||Date.now()-heard>25000))setNap('asleep');if(nap)ownSky()}}
+const opened=Date.now();
 
 COLORS.forEach(c=>{const b=el('button','sw');b.style.background=c[3];b.setAttribute('aria-label',c[0]+' light');b.onclick=()=>{held=0;send({do:'color',hue:c[1],sat:c[2]})};$('#sws').append(b)});
 [1,3,5,10,15,20,30,60].forEach(n=>{const b=el('button','big');b.append(el('b',null,n),n===1?'minute':'minutes');b.dataset.close='';b.onclick=()=>startTimer(n);$('#tg').append(b)});
@@ -484,6 +541,7 @@ $('#hub').addEventListener('click',e=>{const b=e.target.closest('button,.mac,[da
 const unask=()=>{pending=null;$('#ask').classList.remove('show')};
 $('#yes').onclick=()=>{if(pending){send(pending);if(night)dark(true)}unask()};$('#only').onclick=()=>{unask();dark(true)};$('#no').onclick=unask;$('#night').onclick=()=>dark(false);
 $('#theme').onclick=()=>send({do:'theme',n:{auto:'light',light:'dark',dark:'auto'}[theme]});
+$('#waitWake').onclick=()=>{loud=true;startWake()};
 $('#power').onclick=()=>send({do:'light',n:st.light&&st.light.on?0:1});$('#kbLight').onclick=()=>send({do:'kbLight',n:st.kbLight?0:1});
 $('#airAuto').onclick=()=>send({do:'airAuto',n:st.air&&st.air.auto?0:1});
 $('#mic').onclick=$('#stripMic').onclick=()=>send({do:'mic',n:st.mic&&st.mic.muted?0:1});$('#hide').onclick=()=>$('#call').classList.remove('show');
@@ -492,7 +550,7 @@ $('#plus1').onclick=()=>{if(timer){timer.end+=60000;keepTimer()}};$('#tmStop').o
 {const e=$('#level');e.oninput=()=>{held=Date.now();level($('#levelBox'),+e.value)};e.onchange=()=>{held=Date.now();send({do:'level',n:+e.value})};
  const v=$('#vol');v.oninput=()=>{held=Date.now();level($('#volBox'),+v.value);$('#pct').textContent=v.value+'%'};v.onchange=()=>{held=Date.now();const hubs=st.speaker&&st.speaker.on&&(st.music||{}).mac!==2;send({do:hubs?'hubVolume':'volume',n:+v.value})}}
 let told=false;
-function hear(d){if(!d)return;if(d.type==='sound')return d.o?player.play(d.o,'o'):player.play(d.a,'a');heard=Date.now();if(d.type==='state'){if(!told&&d.speaker&&window.AudioDecoder&&window.AudioWorkletNode){told=true;send({do:'soundAs',n:'opus'})}show(d)}else if(d.type==='pictures'||d.type==='cover')picture(d);else if(d.type==='said'&&typeof d.text==='string')say(d.text,d.ok);else if(d.type==='resting'){restAt=Date.now();player.stop();tick()}}
+function hear(d){if(!d)return;if(d.type==='sound')return d.o?player.play(d.o,'o'):player.play(d.a,'a');heard=Date.now();if(d.type==='state'){if(!told&&!d.asleep&&d.speaker&&window.AudioDecoder&&window.AudioWorkletNode){told=true;send({do:'soundAs',n:'opus'})}heardState(d);show(d)}else if(d.type==='pictures'||d.type==='cover')picture(d);else if(d.type==='said'&&typeof d.text==='string')say(d.text,d.ok);else if(d.type==='resting'){restAt=Date.now();openTill=0;player.stop();tick()}}
 go('home');tick();setInterval(tick,1000);
 if(window.cast&&cast.framework&&/CrKey/.test(navigator.userAgent)){
   ctx=cast.framework.CastReceiverContext.getInstance();
