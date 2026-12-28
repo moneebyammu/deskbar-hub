@@ -244,14 +244,50 @@ function buttons(list){fill($('#pb'),list,box=>(list||[]).forEach(x=>{const b=el
 let ac=null;const audio=()=>{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});if(ac.state==='suspended')ac.resume();return ac};
 function notes(list,loud){try{const c=audio(),t=c.currentTime+.05;list.forEach(([f,at,len])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(loud,t+at+.02);g.gain.exponentialRampToValueAtTime(.001,t+at+len);o.connect(g);g.connect(c.destination);o.start(t+at);o.stop(t+at+len)})}catch(e){}}
 const chime=()=>{window.chimes=(window.chimes||0)+1;notes([[659,0,.7],[880,.22,.9]],.3)};
-const player={dec:null,gain:null,next:0,ts:0,got:0,late:0,lead:.13,live:[],
-  stop(){this.live.forEach(s=>{try{s.stop()}catch(e){}});this.live=[];this.next=0},
-  play(list){if(st.call||!window.AudioDecoder||!Array.isArray(list))return;const c=audio();if(!this.gain){this.gain=c.createGain();this.gain.connect(c.destination)}
-    if(!this.dec||this.dec.state==='closed'){this.dec=new AudioDecoder({error:()=>{this.dec=null},output:a=>{const b=c.createBuffer(a.numberOfChannels,a.numberOfFrames,a.sampleRate);for(let i=0;i<a.numberOfChannels;i++)a.copyTo(b.getChannelData(i),{planeIndex:i,format:'f32-planar'});a.close();if(st.call)return;
-        const now=c.currentTime;if(this.next<now+.005){if(this.next&&now-this.next<1){this.late++;this.lead=Math.min(.35,this.lead+.06)}this.next=now+this.lead}else if(this.next>now+.8){return}
-        const s=c.createBufferSource();s.buffer=b;s.connect(this.gain);s.start(this.next);this.next+=b.duration;this.live.push(s);s.onended=()=>{const i=this.live.indexOf(s);if(i>=0)this.live.splice(i,1)}}});this.dec.configure({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2})}
-    this.got++;for(const x of list){if(typeof x!=='string'||x.length>4000)continue;const u=Uint8Array.from(atob(x),q=>q.charCodeAt(0));this.dec.decode(new EncodedAudioChunk({type:'key',timestamp:this.ts,data:u}));this.ts+=21333}}};
+// Plays the mini's sound with as little in reserve as the network allows. The reserve grows after a gap and shrinks again when
+// all is well, by playing up to 0.6 percent faster. A short gap is covered with the sound just before it.
+const reader=()=>{const ms=sampleRate/1000,N=131072,M=N-1,HALF=Math.round(12*ms),FULL=2*HALF;registerProcessor('desk-sound',class extends AudioWorkletProcessor{
+  constructor(){super();this.b=[new Float32Array(N),new Float32Array(N)];this.keep=90*ms;this.late=0;this.clear();
+    this.port.onmessage=e=>{const d=e.data;if(d==='clear')return this.clear();if(d==='watch'){this.watch=1;return}if(d.keep){this.keep=Math.min(160,Math.max(50,d.keep*1000))*ms;return}
+      const [x,y]=d,[l,r]=this.b;let w=this.w;for(let i=0;i<x.length;i++,w++){l[w&M]=x[i];r[w&M]=y[i]}this.w=w}}
+  clear(){this.w=this.r=N;this.rate=1;this.on=false;this.up=0;this.low=this.near=1e9;this.blocks=this.spell=this.clean=0;this.mix=0;this.from=0;this.gap=0;this.level=0;this.turn=0}
+  // Covers a gap with the last tenth of a second or less, in overlapping pieces that fade away.
+  cover(c,i){const b=this.b[c],k=this.turn+i,p=k%HALF,q=.5-.5*Math.cos(Math.PI*p/HALF),n=Math.floor(k/HALF),at=j=>this.end-FULL-((j*977)%HALF);return(b[(at(n+1)+p)&M]*q+(n?b[(at(n)+HALF+p)&M]:2*b[(this.end-1)&M]-b[(this.end-2-p)&M])*(1-q))*this.level}
+  process(_,out){const o=out[0],len=o[0].length;let have=this.w-this.r;
+    if(this.on&&have<len*1.01+3){this.on=false;this.gap=1;this.end=Math.round(this.r);this.turn=0;this.level=1}
+    if(!this.on&&have>=this.keep+(this.gap?0:25*ms)){this.on=true;this.low=this.near=1e9;this.blocks=this.spell=0;
+      if(this.gap&&this.gap<sampleRate){this.late++;this.keep=Math.min(200*ms,this.keep+12*ms);this.clean=0;this.mix=-HALF;this.up=240}else this.up=0;this.gap=0}
+    if(!this.on){if(this.gap){this.gap+=len;for(let i=0;i<len;i++){for(let c=0;c<2;c++)o[c][i]=this.level>.001?this.cover(c,i):0;if(this.turn+i>40*ms)this.level*=.9993}this.turn+=len}return true}
+    this.low=Math.min(this.low,have);this.near=Math.min(this.near,have);
+    // Sound that piled up during a stutter is skipped, with a short blend.
+    if((this.spell+=len)>=200*ms){if(this.near>this.keep+60*ms&&!this.mix){this.from=Math.round(this.r);this.r=Math.floor(this.w-(have-this.near)-this.keep-10*ms);this.mix=480;this.low=1e9;this.blocks=0}this.near=1e9;this.spell=0}
+    const plain=this.rate===1&&Number.isInteger(this.r)&&!this.mix&&this.up>=240&&!this.watch;
+    if(plain){for(let c=0;c<2;c++){const b=this.b[c];for(let i=0;i<len;i++)o[c][i]=b[(this.r+i)&M]}this.r+=len}
+    else for(let i=0;i<len;i++){const f=Math.floor(this.r),t=this.r-f,g=this.up<240?this.up++/240:1;let q=0,h=0,z=0;
+      if(this.mix>0){q=this.mix--/480;h=this.from++}else if(this.mix<0)z=-(this.mix++)/HALF;
+      for(let c=0;c<2;c++){const b=this.b[c],p1=b[f&M];let v=p1;if(t){const p0=b[(f-1)&M],p2=b[(f+1)&M],p3=b[(f+2)&M];v=p1+.5*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0)))}
+        if(q)v=v*(1-q)+b[h&M]*q;if(z)v=v*(1-z)+this.cover(c,0)*z;o[c][i]=v*g}
+      if(z)this.turn++;
+      if(this.watch&&Math.abs(o[0][i])>9e-4){if(currentTime-(this.hot||0)>.35)this.port.postMessage({tick:currentTime+i/sampleRate});this.hot=currentTime}
+      this.r+=this.rate}
+    if(++this.blocks*len>=2000*ms){const over=this.low-this.keep;this.rate=Math.abs(over)<6*ms?1:1+Math.max(-.003,Math.min(.006,over/sampleRate/6));if(this.rate===1)this.r=Math.round(this.r);
+      if(++this.clean%60===0)this.keep=Math.max(50*ms,this.keep-6*ms);
+      this.port.postMessage({low:this.low/sampleRate,keep:this.keep/sampleRate,late:this.late,rate:this.rate});this.low=1e9;this.blocks=0}
+    return true}})};
+// How much this Wi-Fi needed last time, in seconds.
+const keepIn=()=>{try{return localStorage.getItem('keep')}catch(e){return 0}};
+const player={dec:null,node:null,kind:'',ts:0,got:0,made:0,state:{},ticks:[],
+  stop(){if(this.node)this.node.port.postMessage('clear');this.quiet=true},
+  async open(){const c=audio(),u=URL.createObjectURL(new Blob(['('+reader+')()'],{type:'text/javascript'}));await c.audioWorklet.addModule(u);URL.revokeObjectURL(u);
+    const n=new AudioWorkletNode(c,'desk-sound',{numberOfInputs:0,outputChannelCount:[2]});const was=+keepIn();if(was)n.port.postMessage({keep:was});n.port.onmessage=e=>{if('tick' in e.data)this.ticks.push(performance.timeOrigin+performance.now()+(e.data.tick-c.currentTime+c.outputLatency)*1000);else{if(e.data.keep!==this.state.keep)try{localStorage.setItem('keep',e.data.keep)}catch(x){}this.state=e.data}};n.connect(c.destination);this.node=n},
+  play(list,kind){if(st.call||!window.AudioDecoder||!Array.isArray(list))return;if(!this.node){if(!this.opening)this.opening=this.open().catch(e=>{this.opening=null;console.log('sound failed',e&&e.message)});return}
+    if(!this.dec||this.dec.state==='closed'||this.kind!==kind){if(this.dec&&this.dec.state!=='closed')this.dec.close();this.kind=kind;const d=this.dec=new AudioDecoder({error:()=>{if(this.dec===d)this.dec=null},output:a=>{const k=a.numberOfFrames,x=new Float32Array(k),y=new Float32Array(k);a.copyTo(x,{planeIndex:0,format:'f32-planar'});a.copyTo(y,{planeIndex:a.numberOfChannels>1?1:0,format:'f32-planar'});a.close();if(!st.call){this.made+=k;this.node.port.postMessage([x,y],[x.buffer,y.buffer])}}});
+      d.configure({codec:kind==='o'?'opus':'mp4a.40.2',sampleRate:48000,numberOfChannels:2})}
+    if(ac.state==='suspended'&&this.got%500===50)say('Touch the Hub once to hear the sound here',false);
+    this.got++;for(const x of list){if(typeof x!=='string'||x.length>4000)continue;const u=Uint8Array.from(atob(x),q=>q.charCodeAt(0));this.dec.decode(new EncodedAudioChunk({type:'key',timestamp:this.ts,data:u}));this.ts+=kind==='o'?10000:21333}}};
 window.player=player;
+// The Hub plays no sound before the page has been touched once; after a reload that may be never.
+addEventListener('pointerdown',()=>{try{audio()}catch(e){}},true);
 // Timers live here, so they ring even while the Mac mini sleeps, and survive a reload.
 let timer=null,ringing=0,rang=0;try{timer=JSON.parse(localStorage.getItem('timer'))}catch(e){}
 function keepTimer(){try{timer?localStorage.setItem('timer',JSON.stringify(timer)):localStorage.removeItem('timer')}catch(e){}timers();today()}
@@ -308,7 +344,8 @@ $('#toast').onclick=()=>{$('#toast').dataset.gone=$('#toast').dataset.id;$('#toa
 $('#plus1').onclick=()=>{if(timer){timer.end+=60000;keepTimer()}};$('#tmStop').onclick=()=>{timer=null;keepTimer()};$('#plus5').onclick=()=>startTimer(5);$('#ringStop').onclick=()=>{stopRing();today()};
 {const e=$('#level');e.oninput=()=>{held=Date.now();level($('#levelBox'),+e.value)};e.onchange=()=>{held=Date.now();send({do:'level',n:+e.value})};
  const v=$('#vol');v.oninput=()=>{held=Date.now();level($('#volBox'),+v.value);$('#pct').textContent=v.value+'%'};v.onchange=()=>{held=Date.now();const hubs=st.speaker&&st.speaker.on&&(st.music||{}).mac!==2;send({do:hubs?'hubVolume':'volume',n:+v.value})}}
-function hear(d){if(!d)return;if(d.type==='sound')return player.play(d.a);heard=Date.now();if(d.type==='state')show(d);else if(d.type==='pictures'||d.type==='cover')picture(d);else if(d.type==='said'&&typeof d.text==='string')say(d.text,d.ok);else if(d.type==='resting'){restAt=Date.now();player.stop();tick()}}
+let told=false;
+function hear(d){if(!d)return;if(d.type==='sound')return d.o?player.play(d.o,'o'):player.play(d.a,'a');heard=Date.now();if(d.type==='state'){if(!told&&d.speaker&&window.AudioDecoder&&window.AudioWorkletNode){told=true;send({do:'soundAs',n:'opus'})}show(d)}else if(d.type==='pictures'||d.type==='cover')picture(d);else if(d.type==='said'&&typeof d.text==='string')say(d.text,d.ok);else if(d.type==='resting'){restAt=Date.now();player.stop();tick()}}
 go('home');tick();setInterval(tick,1000);
 if(window.cast&&cast.framework&&/CrKey/.test(navigator.userAgent)){
   ctx=cast.framework.CastReceiverContext.getInstance();
