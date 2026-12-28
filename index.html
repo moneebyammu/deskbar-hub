@@ -192,7 +192,7 @@ function music(quiet){const m=st.music||{},sp=st.speaker||{},name=m.title||'Noth
   $('#muApp').textContent=m.title?m.app||'':'';$('#artist').textContent=m.artist||(m.title?'':'Play and pause still work');$('#np').classList.toggle('idle',!m.title);
   [$('#np .cov'),$('#bigCov')].forEach(c=>fill(c,[src?m.cover:'',playIcon(m)],()=>{c.style.background=src?'':'linear-gradient(150deg,#8676FF,#4B37D6)';if(src)c.style.backgroundImage='url('+src+')';else c.append(icon(m.title?playIcon(m):'music'))}));
   const p='ti ti-player-'+(m.playing?'pause':'play');$('#playIcon').className=p;$('#np .k i').className=p;$('#prog').style.visibility=where(m)==null?'hidden':'visible';$('#np .pg').hidden=where(m)==null;progress();
-  $('#hear').hidden=$('#speaker').hidden=!sp.can;seg('speaker',sp.on?1:0);$('#spk').textContent=sp.note||(sp.on?'About half a second behind':'Sound stays there');
+  $('#hear').hidden=$('#speaker').hidden=!sp.can;seg('speaker',sp.on?1:0);$('#spk').textContent=sp.note||(sp.on?'A little behind the picture':'Best for video');
   // The slider belongs to whatever is making the sound.
   const v=sp.on&&m.mac!==2?sp.volume:m.volume,fixed=v==null;$('#vol').disabled=fixed;$('#volBox').classList.toggle('off',fixed);if(quiet)level($('#volBox'),fixed?0:v);$('#pct').textContent=fixed?'Fixed':$('#vol').value+'%'}
 function progress(){const m=st.music||{},w=where(m);if(w==null)return;const pc=(w/m.length*100).toFixed(1)+'%';$('#np .pg').style.width=pc;$('#prog s').style.width=pc;$('#pos').textContent=clock(w);$('#len').textContent=clock(m.length)}
@@ -244,11 +244,11 @@ function buttons(list){fill($('#pb'),list,box=>(list||[]).forEach(x=>{const b=el
 let ac=null;const audio=()=>{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});if(ac.state==='suspended')ac.resume();return ac};
 function notes(list,loud){try{const c=audio(),t=c.currentTime+.05;list.forEach(([f,at,len])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(loud,t+at+.02);g.gain.exponentialRampToValueAtTime(.001,t+at+len);o.connect(g);g.connect(c.destination);o.start(t+at);o.stop(t+at+len)})}catch(e){}}
 const chime=()=>{window.chimes=(window.chimes||0)+1;notes([[659,0,.7],[880,.22,.9]],.3)};
-const player={dec:null,gain:null,next:0,ts:0,got:0,late:0,live:[],
+const player={dec:null,gain:null,next:0,ts:0,got:0,late:0,lead:.13,live:[],
   stop(){this.live.forEach(s=>{try{s.stop()}catch(e){}});this.live=[];this.next=0},
   play(list){if(st.call||!window.AudioDecoder||!Array.isArray(list))return;const c=audio();if(!this.gain){this.gain=c.createGain();this.gain.connect(c.destination)}
     if(!this.dec||this.dec.state==='closed'){this.dec=new AudioDecoder({error:()=>{this.dec=null},output:a=>{const b=c.createBuffer(a.numberOfChannels,a.numberOfFrames,a.sampleRate);for(let i=0;i<a.numberOfChannels;i++)a.copyTo(b.getChannelData(i),{planeIndex:i,format:'f32-planar'});a.close();if(st.call)return;
-        const now=c.currentTime;if(this.next<now+.005){if(this.next&&now-this.next<1)this.late++;this.next=now+.25}else if(this.next>now+.8){return}
+        const now=c.currentTime;if(this.next<now+.005){if(this.next&&now-this.next<1){this.late++;this.lead=Math.min(.35,this.lead+.06)}this.next=now+this.lead}else if(this.next>now+.8){return}
         const s=c.createBufferSource();s.buffer=b;s.connect(this.gain);s.start(this.next);this.next+=b.duration;this.live.push(s);s.onended=()=>{const i=this.live.indexOf(s);if(i>=0)this.live.splice(i,1)}}});this.dec.configure({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2})}
     this.got++;for(const x of list){if(typeof x!=='string'||x.length>4000)continue;const u=Uint8Array.from(atob(x),q=>q.charCodeAt(0));this.dec.decode(new EncodedAudioChunk({type:'key',timestamp:this.ts,data:u}));this.ts+=21333}}};
 window.player=player;
