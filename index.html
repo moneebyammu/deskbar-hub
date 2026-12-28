@@ -223,6 +223,12 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 .entry .g b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entry .g span{display:block;font-size:13px;color:#CFCBDB;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .entry .g span.late{color:#FF9C8F}
 #dayRows .empty{margin:90px auto;font-size:18px}
+#callStrip{display:flex;align-items:center;gap:10px;flex:none;margin:2px 0 6px;padding:10px 12px 10px 16px;border-radius:16px;background:#B3262D;color:#fff}#callStrip[hidden]{display:none}
+#callStrip .g{flex:1}#callStrip b{display:block;font-size:18px}#callStrip small{display:block;font-size:13px;opacity:.88}
+#callStrip button{margin:0;border:0;color:#fff;font-weight:600}
+#stripMic{width:46px;height:46px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;font-size:22px}#callStrip #stripMic{color:#8E1F24}#stripMic.off{background:rgba(0,0,0,.35)}#callStrip #stripMic.off{color:#fff}#stripMic[hidden]{display:none}
+#stripBack{border-radius:99px;padding:12px 20px;font-size:16px;background:rgba(255,255,255,.18)}
+#day.calling .entry:nth-child(n+5){display:none}
 #weather #hl{display:none}#weather{padding:10px 16px;border-radius:20px}
 #hub #weather,.day#hub #weather,.day #weather{background:none;border-color:transparent;box-shadow:none;backdrop-filter:none}#weather>i{font-size:52px}#weather b{font-size:42px;line-height:1.1}#weather span{font-size:15px}
 .day #day{background:rgba(255,255,255,.75)}.day .entry{border-color:rgba(45,35,90,.10)}.day .entry .g span{color:#565166}.day .entry .g span.late{color:#C62F22}
@@ -243,7 +249,7 @@ touch-controls{display:none!important}
       <div id="scenes"></div>
       <div class="glass" id="tvStrip" hidden><i class="ti ti-device-tv"></i><span class="g"><b>TV</b></span><button class="key" data-do="tv" data-n="down" aria-label="TV quieter"><i class="ti ti-volume-2"></i></button><button class="key" data-do="tv" data-n="up" aria-label="TV louder"><i class="ti ti-volume"></i></button><button class="key" data-do="tv" data-n="mute" aria-label="TV mute"><i class="ti ti-volume-off"></i></button><button class="key main" data-do="tv" data-n="power" aria-label="TV power"><i class="ti ti-power"></i></button></div>
     </div>
-    <div class="glass" id="day"><div class="dayhead"><b>Your day</b><span class="note" id="dayMore"></span></div><div id="dayRows"></div></div>
+    <div class="glass" id="day"><div class="dayhead"><b>Your day</b><span class="note" id="dayMore"></span></div><div id="callStrip" hidden><div class="g"><b>In a call</b><small id="stripText"></small></div><button id="stripMic" aria-label="Mute or unmute"><i class="ti ti-microphone"></i></button><button id="stripBack">Back to call</button></div><div id="dayRows"></div></div>
   </div>
 </section>
 <section class="screen" id="desk">
@@ -343,7 +349,12 @@ function alerts(list){const badge=$('#badge');badge.hidden=!list.length;badge.te
     if(a.kind==='card'){if(a.payable){const b=el('button','act main','Paid');b.dataset.do='paid';b.dataset.id=a.id;b.dataset.ask='Mark '+a.title+' as paid?';row.append(b)}}
     else{if(a.kind==='reminder'){const d=el('button','act main','Done');d.dataset.do='remind';d.dataset.id=a.rem;row.append(d)}const b=el('button','act','Dismiss');b.dataset.do='close';b.dataset.id=a.id;row.append(b)}
     box.append(row)})}
-function today(list,more){$('#dayMore').textContent=more?more+' more':'';
+let dayMore=0,dayCount=0;
+function strip(){const on=!!st.call,m=st.mic;$('#callStrip').hidden=!on;$('#day').classList.toggle('calling',on);
+  const extra=dayMore+(on?Math.max(0,dayCount-4):0);$('#dayMore').textContent=extra?extra+' more':'';if(!on)return;
+  const min=callSince?Math.floor((Date.now()-callSince)/60000):0;$('#stripText').textContent=[min?min+' min':'',m?(m.muted?'mic is muted':'mic is on'):''].filter(Boolean).join(' · ')||"Please don't disturb";
+  $('#stripMic').hidden=!m;if(m){$('#stripMic').classList.toggle('off',m.muted);$('#stripMic i').className='ti ti-microphone'+(m.muted?'-off':'')}}
+function today(list,more){dayMore=more||0;dayCount=list.length;
   const box=$('#dayRows'),rows=list.map(x=>{const left=x.starts?Math.round((x.starts*1000-Date.now())/60000):0;const h=Math.floor(left/60),min=left%60;return Object.assign({},x,{count:left>0?'in '+(h?h+' h'+(min?' '+min+' min':''):min+' min'):'',near:left<=15})}),key=JSON.stringify(rows);
   if(box.dataset.key===key)return;box.dataset.key=key;box.textContent='';if(!rows.length){box.append(el('div','empty','Nothing planned.'));return}
   const look={card:['credit-card','#D9731A'],meeting:['video','#6654ED'],reminder:['bell','#B8860B']};
@@ -413,7 +424,7 @@ function dark(on){$('#night').hidden=!on;if(on)tick()}
 function tick(){const d=new Date();$('#nightClock').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=d.getHours()%12||12;$('#clock').textContent+=':'+String(d.getMinutes()).padStart(2,'0');
   $('#date').textContent=[d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),focusText].filter(Boolean).join(' · ');
   if(callSince){const min=Math.floor((Date.now()-callSince)/60000);$('#callFor').textContent="Please don't disturb"+(min?' · '+min+' min':'')}
-  overlay();
+  strip();overlay();
   if(ctx)$('#wait').style.display=Date.now()-heard>25000?'flex':'none'}
 COLORS.forEach(c=>{const b=el('button','sw');b.style.background=c[3];b.setAttribute('aria-label',c[0]);b.onclick=()=>{held=0;send({do:'color',hue:c[1],sat:c[2]})};$('#swatches').append(b)});
 all('[data-s]').forEach(b=>b.onclick=()=>{go(b.dataset.s);send({do:'screen',n:b.dataset.s})});
@@ -424,7 +435,8 @@ $('#only').onclick=()=>{pending=null;$('#ask').style.display='none';dark(true)};
 $('#theme').onclick=()=>send({do:'theme',n:{auto:'light',light:'dark',dark:'auto'}[theme]});
 $('#power').onclick=()=>send({do:'light',n:(st.light&&st.light.on)?0:1});
 $('#purifier').onclick=()=>send({do:'purifier',n:st.air&&st.air.on?0:1});
-$('#mic').onclick=()=>send({do:'mic',n:st.mic&&st.mic.muted?0:1});
+$('#mic').onclick=$('#stripMic').onclick=()=>send({do:'mic',n:st.mic&&st.mic.muted?0:1});
+$('#stripBack').onclick=()=>go('call');
 $('#kbLight').onclick=()=>send({do:'kbLight',n:st.kbLight?0:1});
 $('#toast').onclick=()=>{$('#toast').style.display='none';go('alerts')};
 $('#hide').onclick=()=>go('home');
