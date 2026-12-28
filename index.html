@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>Desk Bar</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@700&display=swap">
 <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
@@ -226,6 +226,7 @@ nav button i{font-size:21px}nav button.sel{background:#fff;color:#16131F;font-we
 #weather #hl{display:none}#weather{padding:10px 16px;border-radius:20px}
 #hub #weather,.day#hub #weather,.day #weather{background:none;border-color:transparent;box-shadow:none;backdrop-filter:none}#weather>i{font-size:52px}#weather b{font-size:42px;line-height:1.1}#weather span{font-size:15px}
 .day #day{background:rgba(255,255,255,.75)}.day .entry{border-color:rgba(45,35,90,.10)}.day .entry .g span{color:#565166}.day .entry .g span.late{color:#C62F22}
+.entry .g .cd{font-family:'Space Grotesk',ui-monospace,monospace;font-style:normal;font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;color:#5FE3C0}.entry .g .cd.near{color:#FFC24D}.day .entry .g .cd{color:#0F7A63}.day .entry .g .cd.near{color:#9A5B00}
 [hidden]{display:none!important}
 /* Google's Cast software lays this invisible layer over the whole screen, and it swallows every tap. */
 touch-controls{display:none!important}
@@ -343,10 +344,10 @@ function alerts(list){const badge=$('#badge');badge.hidden=!list.length;badge.te
     else{if(a.kind==='reminder'){const d=el('button','act main','Done');d.dataset.do='remind';d.dataset.id=a.rem;row.append(d)}const b=el('button','act','Dismiss');b.dataset.do='close';b.dataset.id=a.id;row.append(b)}
     box.append(row)})}
 function today(list,more){$('#dayMore').textContent=more?more+' more':'';
-  const box=$('#dayRows'),rows=list.map(x=>{const left=x.starts?Math.round((x.starts*1000-Date.now())/60000):0;return Object.assign({},x,{sub:x.sub+(left>0?' · in '+left+' min':'')})}),key=JSON.stringify(rows);
+  const box=$('#dayRows'),rows=list.map(x=>{const left=x.starts?Math.round((x.starts*1000-Date.now())/60000):0;const h=Math.floor(left/60),min=left%60;return Object.assign({},x,{count:left>0?'in '+(h?h+' h'+(min?' '+min+' min':''):min+' min'):'',near:left<=15})}),key=JSON.stringify(rows);
   if(box.dataset.key===key)return;box.dataset.key=key;box.textContent='';if(!rows.length){box.append(el('div','empty','Nothing planned.'));return}
   const look={card:['credit-card','#D9731A'],meeting:['video','#6654ED'],reminder:['bell','#B8860B']};
-  rows.forEach(x=>{const row=el('div','entry'),what=el('span','what'),text=el('span','g'),l=look[x.kind];what.style.background=l[1];what.append(icon(l[0]));text.append(el('b',null,x.title),el('span',x.late?'late':null,x.sub));row.append(what,text);
+  rows.forEach(x=>{const row=el('div','entry'),what=el('span','what'),text=el('span','g'),l=look[x.kind];what.style.background=l[1];what.append(icon(l[0]));const line=el('span',x.late?'late':null,x.sub);if(x.count){const c=document.createElement('em');c.className=x.near?'cd near':'cd';c.textContent=x.count;line.append(' · ',c)}text.append(el('b',null,x.title),line);row.append(what,text);
     if(x.kind==='card'&&x.payable){const b=el('button','paid','Paid');b.dataset.do='paid';b.dataset.id=x.id;b.dataset.ask='Mark '+x.title+' as paid?';row.append(b)}
     if(x.join){const b=el('button','join');b.append(icon('video'),document.createTextNode('Join'));b.dataset.do='join';b.dataset.id=x.join;row.append(b)}
     if(x.kind==='reminder')row.onclick=()=>{go('reminders');send({do:'screen',n:'reminders'})};box.append(row)})}
