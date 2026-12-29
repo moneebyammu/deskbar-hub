@@ -206,6 +206,7 @@ touch-controls{display:none!important}
 #hub.day.glass{--t2:#262E45;--late:#86140D;--good:#05421F}#hub.day.glass .hd>.n,#hub.day.glass .hd .n:not(button){color:#fff}#hub.day.glass #artist,#hub.day.glass #wait,#hub.day.glass #pos,#hub.day.glass #len{color:var(--t)}#hub.glass #oldDay{color:var(--t)}#hub.glass #chips .p i{opacity:1;color:inherit}
 #hub.day.glass{--late:#780F09;--warn:#552F00}#hub.glass #dayMore{color:var(--t)}#hub.glass:not(.day) #clock,#hub.glass.napping #clock{background-image:linear-gradient(180deg,#fff 20%,rgba(255,255,255,.02) 82%)}
 #hub.day.glass #screens .sl{background:linear-gradient(0deg,rgba(255,255,255,.92) var(--v),rgba(255,255,255,.48) var(--v))}
+#hub.ckdim #clock,#hub.ckdim #face{opacity:.5}#night.blank *{visibility:hidden}
 </style>
 <div id="hub">
 <section class="s show" id="home">
@@ -276,7 +277,7 @@ function fill(box,key,make){key=JSON.stringify(key);if(box.dataset.key===key)ret
 function act(b,name,id,ask,yes){b.dataset.do=name;if(id!=null)b.dataset.id=id;if(ask){b.dataset.ask=ask;b.dataset.yes=yes||'Yes'}return b}
 const TABS={health:'desk',alerts:'home'};
 function sheets(id){all('.sheet').forEach(e=>{if(['timer','air','weather','leave'].includes(e.id))e.classList.toggle('show',e.id===id)})}
-function go(id,tell){if(id==='call'){$('#call').classList.add('show');return}sheets(null);$('#call').classList.remove('show');all('.s').forEach(e=>e.classList.toggle('show',e.id===id));screen=id;all('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===(TABS[id]||id)));if(tell&&!TABS[id])send({do:'screen',n:id});if(tell&&id==='health')send({do:'screen',n:'desk'})}
+function go(id,tell){if(id==='call'){$('#call').classList.add('show');return}sheets(null);$('#call').classList.remove('show');all('.s').forEach(e=>e.classList.toggle('show',e.id===id));screen=id;ckDraw();all('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===(TABS[id]||id)));if(tell&&!TABS[id])send({do:'screen',n:id});if(tell&&id==='health')send({do:'screen',n:'desk'})}
 function seg(id,n){all('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
 function level(box,v){box.querySelector('input').value=v;box.style.setProperty('--v',v+'%')}
 let saidT;function say(t,ok){const b=$('#said');b.classList.toggle('bad',ok===false);b.querySelector('i').className='ti ti-'+(ok===false?'alert-triangle':'check');b.querySelector('span').textContent=t;b.style.display='flex';clearTimeout(saidT);saidT=setTimeout(()=>b.style.display='none',ok===false?4500:2200)}
@@ -499,6 +500,28 @@ function ownSky(){const w=st.weather;if(!w||w.lat==null||Date.now()-skyAt<900000
       days:d.time.map((t,i)=>({t,at:new Date(t*1000).toLocaleDateString('en-GB',{weekday:'long'}),high:r(d.temperature_2m_max[i]),low:r(d.temperature_2m_min[i]),code:d.weather_code[i],text:SKYWORD(d.weather_code[i])})).filter(x=>x.t>now).slice(0,4)});
     st.sun=sun(now);if((st.theme||'auto')==='auto')st.day=st.sun;show(st)}).catch(()=>{})}
 
+// ---- The clock, as chosen in Desk Bar's settings on the mini. Colour, size, fade, numbers and thickness are for Glass.
+const CK0={size:175,fade:70,weight:700,font:'modern',color:'#FFFFFF',h24:false,ampm:false,date:'long',dim:false,sleep:true},CKF={modern:['Inter',-.055,.86],round:['Nunito',-.045,.9],serif:['Source Serif 4',-.045,.9],tall:['Oswald',-.015,1]};
+let ckKey='';const ckFonts={modern:1};
+function ckFont(n){if(ckFonts[n])return;ckFonts[n]=1;const l=el('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+CKF[n][0].replace(/ /g,'+')+':wght@300;500;700&text=0123456789:&display=swap';document.head.append(l)}
+function ckHue(h,s){const f=n=>{const k=(n+h*6)%6;return Math.round(255*(1-s*Math.max(0,Math.min(k,4-k,1))))};return [f(5),f(3),f(1)]}
+// A colour too dark for the sky is made lighter, so the clock can always be read.
+function ckLight(c){const lum=c=>{const v=c.map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};while(lum(c)<.55)c=c.map(x=>Math.min(255,Math.round(x+(255-x)*.08)+1));return c}
+function ckDraw(){const c=Object.assign({},CK0,st.clock),d=window.ckWhen||new Date(),h=d.getHours(),mm=':'+String(d.getMinutes()).padStart(2,'0'),t=(c.h24?String(h).padStart(2,'0'):h%12||12)+mm,k=$('#clock'),glass=skin==='glass',day=$('#hub').classList.contains('day'),l=st.light||{},home=$('#home').classList.contains('show');
+  const date=[c.date==='off'?'':d.toLocaleDateString('en-GB',c.date==='short'?{weekday:'short',day:'numeric'}:{weekday:'short',day:'numeric',month:'long'}),c.ampm&&!c.h24?(h<12?'AM':'PM'):''].filter(Boolean).join(' · '),dim=c.dim&&!day&&(h>=22||h<7);
+  const key=JSON.stringify([c,t,date,skin,dim,home,c.color==='strip'?[l.hue,l.sat]:0]);if(key===ckKey)return;ckKey=key;
+  k.textContent=$('#nightClock').textContent=t;$('#date').textContent=date||'\u00a0';$('#night').classList.toggle('blank',!c.sleep);$('#hub').classList.toggle('ckdim',dim);
+  if(!glass){k.style.cssText='';return}if(!home)return;
+  const font=CKF[c.font]?c.font:'modern',tall=font==='tall',[f,ls,lh]=CKF[font],s=k.style;ckFont(font);let px=tall?Math.min(168,c.size*.86):c.size;
+  s.fontFamily='"'+f+'",Inter,sans-serif';s.fontWeight=c.weight;s.lineHeight=lh;s.width='max-content';
+  const fit=()=>{s.fontSize=px+'px';s.letterSpacing=(px*ls).toFixed(1)+'px';s.marginLeft=(tall?0:-px*.03).toFixed(0)+'px';s.marginTop=tall?(-px*.06).toFixed(0)+'px':px<110?'6px':'-4px'};fit();
+  // The widest time decides, so the clock keeps one size all day.
+  k.textContent=c.h24?'20:48':'12:48';const w=k.offsetWidth-14;if(w>468){px=Math.floor(px*468/w);fit()}k.textContent=t;
+  const b=k.getBoundingClientRect(),edge=Math.max(0,($('#day').getBoundingClientRect().top-b.top)/(b.height||1)),rgb=ckLight(c.color==='strip'?ckHue(l.hue||0,l.sat||0):(/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#FFFFFF').match(/\w\w/g).map(x=>parseInt(x,16))),q=a=>'rgba('+rgb+','+a.toFixed(3)+')',v=1-c.fade/100,p=x=>(x*100).toFixed(1)+'%',u=Math.min(v,CKUNDER);
+  // Behind the card it is never strong, so the words on top stay easy to read.
+  s.backgroundImage='linear-gradient(180deg,'+(edge<.93?[q(1)+' 18%',q(v)+' '+p(edge),q(u)+' '+p(edge),q(u*.1)+' 92%']:[q(1)+' 18%',q(v)+' 92%'])+')'}
+const CKUNDER=.3;
+
 // ---- Themes
 const LOOKNAMES=['glass','dial','horizon'];let skin='';
 function setLook(n){n=LOOKNAMES.includes(n)?n:'';if(n===skin)return;const h=$('#hub'),np=$('#np');if(skin)h.classList.remove('th',skin);skin=n;if(n)h.classList.add('th',n);
@@ -532,12 +555,11 @@ function show(s){st=s;if(later)st=s=Object.assign({},s,{theme:later,day:later===
   if(s.call&&!callSince){callSince=Date.now()-(s.callFor||0)*1000;sheets(null);go('call')}if(!s.call&&callSince){callSince=0;$('#call').classList.remove('show')}
   tick()}
 function dark(on){$('#night').classList.toggle('show',on)}
-function tick(){const d=new Date(),t=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0');['#clock','#nightClock'].forEach(q=>$(q).textContent=t);
-  $('#date').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'});
+function tick(){const d=new Date();ckDraw();
   timers();call();today();face();overlay();progress();
   if(ctx||window.pretendCast){$('#wait').classList.toggle('show',!heard&&!stateAt);$('#waitWake').hidden=!(door&&Date.now()-opened>8000);if(nap==='waking'&&!heard)$('#waitWake').textContent='Waking…';else $('#waitWake').textContent=nap==='failed'?'Try again':'Wake Mac mini';
     if(heard&&!nap&&(restAt||Date.now()-heard>25000))setNap('asleep');if(nap)ownSky()}}
-const opened=Date.now();
+const opened=Date.now();document.fonts.addEventListener('loadingdone',()=>{ckKey='';ckDraw()});
 
 COLORS.forEach(c=>{const b=el('button','sw');b.style.background=c[3];b.setAttribute('aria-label',c[0]+' light');b.onclick=()=>{held=0;send({do:'color',hue:c[1],sat:c[2]})};$('#sws').append(b)});
 [1,3,5,10,15,20,30,60].forEach(n=>{const b=el('button','big');b.append(el('b',null,n),n===1?'minute':'minutes');b.dataset.close='';b.onclick=()=>startTimer(n);$('#tg').append(b)});
