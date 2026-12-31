@@ -224,8 +224,20 @@ touch-controls{display:none!important}
 #hub.day.glass{--line:rgba(20,45,100,.10)}#hub.glass:not(.day){--line:rgba(255,255,255,.09)}
 /* 7. TV power: glass with red, not a red block */
 #hub.day.glass #tv .hd .p{background:rgba(255,255,255,.9)!important;color:#B3161D!important}#hub.glass:not(.day) #tv .hd .p{background:rgba(255,105,97,.2)!important;color:#FFC4BF!important}
+/* ---- Now playing in the colors of the cover. #mbg is one still picture, painted once per song; nothing is blurred live. */
+#mbg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#2A2A33}#mbg canvas{position:absolute;inset:0;width:1024px;height:600px;animation:mbgIn .5s}@keyframes mbgIn{from{opacity:0}}@media(prefers-reduced-motion:reduce){#mbg canvas{animation:none}}
+#hub.mus #music,#hub.mus nav{--t:#fff;--t2:rgba(255,255,255,.9);--ink:#fff;--soft:rgba(255,255,255,.16);--a:#fff;--at:#111;color:#fff}
+#hub.mus #music h1,#hub.mus #music .n,#hub.mus #music .b,#hub.mus #muApp,#hub.mus #pos,#hub.mus #len,#hub.mus #hear b,#hub.mus #pct{color:#fff!important}
+#hub.mus #music>.c:nth-child(2){background:none!important;border:0;box-shadow:none!important}
+#hub.mus nav div,#hub.mus #music>.c:last-child{background:rgba(10,10,16,.36)!important;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.18)!important}
+#hub.mus nav button{color:#fff!important}#hub.mus nav button.on{background:rgba(255,255,255,.24)!important;color:#fff!important}
+#hub.mus #music .seg{background:rgba(255,255,255,.16)!important}#hub.mus #music #musicMac{background:rgba(0,0,0,.24)!important}#hub.mus #music .seg button{color:#fff!important}#hub.mus #music .seg button.on{background:#fff!important;color:#111!important}
+#hub.mus #music .k,#hub.mus #music .ti-volume{color:#fff!important}#hub.mus.mus #music #prog .mt{background:rgba(255,255,255,.28)!important}#hub.mus.mus #music #prog .mt s{background:#fff!important}
+#hub.mus #music #volBox{background:linear-gradient(90deg,rgba(255,255,255,.92) var(--v,0%),rgba(255,255,255,.2) var(--v,0%))!important}#hub.mus #bigCov{box-shadow:0 22px 60px rgba(0,0,0,.42)!important}
+#hub.mus:not(.glass) #music .k.on{background:#fff!important;color:#111!important}#hub.mus.horizon,#hub.mus.horizon .s,#hub.mus.horizon #music{background:none!important}#hub.mus.horizon .s:before,#hub.mus.horizon .s:after,#hub.mus.horizon:before,#hub.mus.horizon:after{display:none!important}
+#hub.mus.mB:not(.glass) #music>.c:last-child{background:rgba(10,10,16,.62)!important}#hub.mus.mB #bigCov{display:none!important}#hub.mus.mB #music>.c:nth-child(2){flex-direction:row;padding-left:530px!important;padding-right:0!important}
 </style>
-<div id="hub"><div id="wall" aria-hidden="true"></div>
+<div id="hub"><div id="wall" aria-hidden="true"></div><div id="mbg" aria-hidden="true" hidden></div>
 <section class="s show" id="home">
  <div class="r sp" style="height:86px;flex:none;gap:4px"><div style="min-width:160px"><div class="clock" id="clock"></div><div class="n" id="date" style="margin-top:6px"></div></div>
   <button class="tap" id="sky" data-sheet="weather" hidden><i style="font-size:42px" id="skyIcon"></i><span><span class="v" id="temp"></span><span class="n" id="hilo"></span></span></button>
@@ -298,7 +310,7 @@ function fill(box,key,make){key=JSON.stringify(key);if(box.dataset.key===key)ret
 function act(b,name,id,ask,yes){b.dataset.do=name;if(id!=null)b.dataset.id=id;if(ask){b.dataset.ask=ask;b.dataset.yes=yes||'Yes'}return b}
 const TABS={health:'desk',batteries:'desk',alerts:'home'};
 function sheets(id){all('.sheet').forEach(e=>{if(['timer','air','weather','leave'].includes(e.id))e.classList.toggle('show',e.id===id)})}
-function go(id,tell){if(id==='call'){$('#call').classList.add('show');return}sheets(null);$('#call').classList.remove('show');all('.s').forEach(e=>e.classList.toggle('show',e.id===id));screen=id;if(st.look)wallpaper();ckDraw();all('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===(TABS[id]||id)));if(tell&&!TABS[id])send({do:'screen',n:id});if(tell&&TABS[id]==='desk')send({do:'screen',n:'desk'})}
+function go(id,tell){if(id==='call'){$('#call').classList.add('show');return}sheets(null);$('#call').classList.remove('show');all('.s').forEach(e=>e.classList.toggle('show',e.id===id));screen=id;if(st.look)wallpaper();mood();ckDraw();all('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===(TABS[id]||id)));if(tell&&!TABS[id])send({do:'screen',n:id});if(tell&&TABS[id]==='desk')send({do:'screen',n:'desk'})}
 function seg(id,n){all('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n))}
 function level(box,v){box.querySelector('input').value=v;box.style.setProperty('--v',v+'%')}
 let saidT;function say(t,ok){const b=$('#said');b.classList.toggle('bad',ok===false);b.querySelector('i').className='ti ti-'+(ok===false?'alert-triangle':'check');b.querySelector('span').textContent=t;b.style.display='flex';clearTimeout(saidT);saidT=setTimeout(()=>b.style.display='none',ok===false?4500:2200)}
@@ -353,8 +365,22 @@ function music(quiet){const m=vw.music||{},sp=vw.speaker||{},name=m.title||'Noth
   const p='ti ti-player-'+(m.playing?'pause':'play');$('#playIcon').className=p;$('#np .k i').className=p;$('#prog').style.visibility=where(m)==null?'hidden':'visible';$('#np .pg').hidden=where(m)==null;progress();
   $('#hear').hidden=$('#speaker').hidden=!sp.can;seg('speaker',sp.on?1:0);$('#spk').textContent=sp.note||(sp.on?'A little behind the picture':'Best for video');
   // The slider belongs to whatever is making the sound.
-  const v=sp.on&&m.mac!==2?sp.volume:m.volume,fixed=v==null;$('#vol').disabled=fixed;$('#volBox').classList.toggle('off',fixed);if(quiet)level($('#volBox'),fixed?0:v);$('#pct').textContent=fixed?'Fixed':$('#vol').value+'%'}
+  const v=sp.on&&m.mac!==2?sp.volume:m.volume,fixed=v==null;$('#vol').disabled=fixed;$('#volBox').classList.toggle('off',fixed);if(quiet)level($('#volBox'),fixed?0:v);$('#pct').textContent=fixed?'Fixed':$('#vol').value+'%';mood()}
 function progress(){const m=vw.music||{},w=where(m);if(w==null)return;const pc=(w/m.length*100).toFixed(1)+'%';$('#np .pg').style.width=pc;$('#prog s').style.width=pc;$('#pos').textContent=clock(w);$('#len').textContent=clock(m.length)}
+
+// ---- Behind the Music screen: the colors of the cover, or the cover itself. Painted once per song.
+let moodKey='';
+function mood(){const m=vw.music||{},how=vw.nowLook||'colors',on=screen==='music'&&!nap&&!!m.title&&how!=='theme',src=m.cover&&covers[m.cover]||'',big=how==='big'&&!!src,h=$('#hub'),box=$('#mbg');box.hidden=!on;h.classList.toggle('mus',on);h.classList.toggle('mB',on&&big);if(!on)return;
+  const c=getComputedStyle($('#bigCov')),seen=(c.backgroundImage.match(/rgba?\([^)]*\)/g)||[c.backgroundColor]),a=src?'':seen[0],b=src?'':seen[seen.length-1],key=JSON.stringify(src?[m.cover,big]:[a,b]);if(key===moodKey)return;moodKey=key;
+  const put=pic=>{if(key!==moodKey)return;const old=[...box.children];box.append(paint(pic,big));setTimeout(()=>old.forEach(e=>e.remove()),600)};
+  if(src){const i=new Image;i.onload=()=>put(i);i.onerror=()=>{if(key===moodKey)moodKey=''};i.src=src}else{const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createLinearGradient(0,0,64,64);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,64,64);put(s)}}
+// Every spot is kept dark enough that white words have 5:1 on it. The hue stays, and a dark cover stays as it is.
+function paint(pic,big){const W=pic.width,H=pic.height,cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]},[s,y]=cv(32,19),lin=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};
+  y.filter='blur(5px) saturate(1.6)';if(big)y.drawImage(pic,W*.8,0,W*.2,H,-8,-8,48,35);else y.drawImage(pic,0,H*.1,W,H*.8,-8,-8,48,35);y.filter='none';
+  const d=y.getImageData(0,0,32,19),q=d.data;for(let i=0;i<q.length;i+=4){q[i+3]=255;let n=0;while(.2126*lin(q[i])+.7152*lin(q[i+1])+.0722*lin(q[i+2])>.155&&n++<70)for(let k=0;k<3;k++)q[i+k]*=.96}y.putImageData(d,0,0);
+  const [c,z]=cv(1024,600);z.imageSmoothingQuality='high';z.filter='blur(24px)';z.drawImage(s,-60,-60,1144,720);z.filter='none';if(!big)return c;
+  const [l,x]=cv(600,600);x.drawImage(pic,0,0,600,600);x.globalCompositeOperation='destination-in';let g=x.createLinearGradient(0,0,600,0);g.addColorStop(.46,'#000');g.addColorStop(.9,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,600,600);z.drawImage(l,0,0);
+  g=z.createLinearGradient(0,0,0,600);[[0,.74],[.11,.6],[.3,0],[.66,0],[1,.5]].forEach(p=>g.addColorStop(p[0],'rgba(0,0,0,'+p[1]+')'));z.fillStyle=g;z.fillRect(0,0,1024,600);return c}
 
 // ---- PS5: the cover fills the screen while a game runs. Main screen and art can be changed as often as you like.
 let playing='',artOn=false;
